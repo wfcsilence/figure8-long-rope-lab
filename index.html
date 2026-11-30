@@ -13,6 +13,11 @@
 
 .viewport-note .waiting{color:#ffdc9a;border-color:#9a794c;background:#493a28e8}
 .param small{display:block;margin-top:5px;color:#a4b8b7;font-size:10px;line-height:1.4}
+/* Keep live readouts from resizing the grid row and the training canvas. */
+.current p,.feedback p{min-height:3lh}
+.current small,.metrics strong{min-height:2lh}
+.transport #retry:not(.retry-visible){visibility:hidden}
+@media(max-width:600px){.current p,.feedback p{min-height:4lh}.current small{min-height:3lh}}
 </style>
 
 </head>
@@ -30,7 +35,7 @@
 </section>
 <aside class="panel analysis"><div class="panel-title"><h3>教学分析</h3><span class="tag" id="status"></span></div><div class="current"><span>当前动作</span><strong id="current-step"></strong><p id="coaching"></p><small id="pace-guide"></small></div><div class="metrics"><div><span>实际绳速</span><strong id="period"></strong></div><div><span>当前跑速</span><strong id="interval"></strong></div><div><span>累计转绳</span><strong id="laps"></strong></div><div><span>绳触地占比</span><strong id="clearance"></strong></div></div><div class="stamina"><div class="stamina-title">体力 <span>摇绳负荷 <b id="load"></b></span></div><label>摇绳者 <output id="turner-value"></output><progress id="turner-energy" max="100" value="100"></progress></label><label>当前队员 <output id="runner-value"></output><progress id="runner-energy" max="100" value="100"></progress></label></div><div class="feedback"><span>场景要点</span><p id="finding"></p></div><div class="compare"><label for="comparison">对照实验</label><select id="comparison"></select><button id="baseline" hidden>查看同一时刻的标准组</button></div></aside>
 </div>
-<section class="panel playback" aria-label="动作时间轴"><div class="playtop"><h3>动作时间轴</h3><div id="clock"></div></div><div class="track"><div id="markers"></div><input type="range" id="timeline" min="0" value="0" step="0.001" aria-label="时间轴"></div><div class="transport"><button id="reset" aria-label="回到开头" title="回到开头">↺</button><button id="prev" aria-label="上一帧" title="上一帧">▏◂</button><button id="play" class="primary" aria-label="播放">▶ 播放</button><button id="next" aria-label="下一帧" title="下一帧">▸▏</button><button id="retry" hidden>重看本次尝试</button><label class="rate-label">播放速度 <select id="rate" aria-label="播放速度"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select> ×</label><label class="loop"><input type="checkbox" id="loop" checked> 循环演示</label></div></section>
+<section class="panel playback" aria-label="动作时间轴"><div class="playtop"><h3>动作时间轴</h3><div id="clock"></div></div><div class="track"><div id="markers"></div><input type="range" id="timeline" min="0" value="0" step="0.001" aria-label="时间轴"></div><div class="transport"><button id="reset" aria-label="回到开头" title="回到开头">↺</button><button id="prev" aria-label="上一帧" title="上一帧">▏◂</button><button id="play" class="primary" aria-label="播放">▶ 播放</button><button id="next" aria-label="下一帧" title="下一帧">▸▏</button><button id="retry">重看本次尝试</button><label class="rate-label">播放速度 <select id="rate" aria-label="播放速度"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select> ×</label><label class="loop"><input type="checkbox" id="loop" checked> 循环演示</label></div></section>
 <footer>教学示意模型 · 绳速和步速按教学模型估算 · 外圈会绕开摇绳站位 · 体力值反映模拟负荷</footer>
 </main>
 <dialog id="guide"><h3>如何使用训练实验室</h3><ol><li>点击播放，观察两名摇绳者与队员如何配合。常速下每圈一位队员越绳，高速错过窗口时会等下一圈。</li><li>切到俯视看 8 字路线，切到地面低视角看绳索扫过脚下的时机。可拖动、滚动或用方向键调整视角。</li><li>点时间轴上的动作标记定位进绳、起跳、过绳和出绳。用左右单步按钮逐帧检查，或用空格播放与暂停。高速时，队员可能等过一圈再试，视图会显示等候状态。实际触绳时可重看本次尝试。</li><li>从教学场景选择常见错误，或在对照实验中将标准组与实验组切换到同一时刻观察。</li></ol><form method="dialog"><button class="primary">开始观察</button></form></dialog>
@@ -696,7 +701,7 @@ function update() {
   $('court-label').textContent=m.p.direction===1?'同向扫绳':'反向扫绳';
   $('failure').hidden=!hit;
   $('failure').textContent=hit?(hit.blocked?'进绳失败 · 未赶上窗口':'触绳失误 · 模拟已停住'):'';
-  $('retry').hidden=!hit;
+  $('retry').classList.toggle('retry-visible',Boolean(hit));
   $('play').disabled=Boolean(hit&&hit.time<=plan.start+1e-6);
   $('play').title=$('play').disabled?'当前设置在起始位置已触绳，请调整参数。':'';
   $('clock').textContent=s.time.toFixed(2)+' / '+m.duration.toFixed(2)+' s';
