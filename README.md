@@ -1,10 +1,20 @@
-# 8字跳大绳训练实验室
+[![8 字跳大绳训练实验室 · Figure-8 Long Rope Lab](docs/cover.jpg)](https://wfcsilence.github.io/figure8-long-rope-lab/)
 
-**Figure-8 Long Rope Lab · V3.0.0**
+<p align="center">
+  <strong><a href="https://wfcsilence.github.io/figure8-long-rope-lab/">打开训练实验室</a></strong>
+  · <a href="#本地打开与部署">离线使用</a>
+  · <a href="https://github.com/wfcsilence/figure8-long-rope-lab/tree/v3.0.0">V3.0.0</a>
+  · <a href="https://github.com/wfcsilence/figure8-long-rope-lab/issues/new/choose">反馈</a>
+</p>
 
 一个用来观察八字跳大绳接力的三维教学模拟器。两名摇绳者保持节拍，队员沿 8 字路线循环，每人进绳、跳一次、出绳，再由下一人接上。
 
-[GitHub Pages 在线体验](https://wfcsilence.github.io/figure8-long-rope-lab/)
+## 模拟画面
+
+| 整体斜视 | 双视角 |
+| --- | --- |
+| [![整体斜视下的八字路线、队员与训练参数](docs/screenshots/iso.jpg)](docs/screenshots/iso.jpg) | [![双视角下的同一训练时刻](docs/screenshots/dual.jpg)](docs/screenshots/dual.jpg) |
+| 沿地面轨迹看队员从哪进绳、从哪撤出。 | 用两个角度核对同一时刻的站位与绳索位置。 |
 
 ## 怎么玩
 
@@ -13,6 +23,12 @@
 3. 用时间轴上的动作标记、单帧按钮或慢放，对照两棒各自在做什么。场地上的队员标签会提示 **跟绳** 和 **撤步**；空格用于播放或暂停。
 4. 在 **基础** 中调节人数、摇绳频率、站距和方向。在 **路线** 中调节进绳角度，并比较地面的金色轨迹、进出绳距离和 8 字全程距离。
 5. 切换 **高绳速 · 等下一圈** 或 **反向摇绳**，观察随机延后与暂不进绳的区别。需要比较动作错误时，可用预设或 **对照实验**。
+
+## 三个观察练习
+
+1. **找出交接瞬间。** 在「标准轮转」中用时间轴跳到下一位跟绳的时刻，逐帧观察前一位何时落地撤步、下一位何时启动。
+2. **比较站距与进绳角度。** 切到俯视，每次只改一个参数，对照金色轨迹和面板里的进出绳距离。
+3. **观察为什么要多等一圈。** 切换「高绳速 · 等下一圈」，在绳区外等待时暂停，对照绳索位置和队员所处的动作阶段。
 
 ## 设计与实现
 
@@ -24,7 +40,9 @@
 
 ## 本地打开与部署
 
-下载仓库根目录的 `index.html`，双击即可离线打开。GitHub Pages 从 `main` 分支根目录发布，`.nojekyll` 用于直接部署静态文件。
+打开文件页，点击 **Download raw file** 保存 `index.html`，再双击用浏览器离线打开。[打开 index.html 文件页](index.html)
+
+GitHub Pages 从 `main` 分支根目录发布，`.nojekyll` 用于直接部署静态文件。
 
 ## 版本
 
@@ -35,3 +53,7 @@
 | V3.0.0 | 下一棒小步跟绳、前一棒屈膝短步撤出、交接动作标签和时间轴标记 |
 
 详见[迭代记录](迭代记录.md)。
+
+## 维护与反馈
+
+项目由 [@wfcsilence](https://github.com/wfcsilence) 维护。反馈动作或显示问题时，请附上预设、视角、时间轴位置或参数，以及设备和浏览器。[打开反馈入口](https://github.com/wfcsilence/figure8-long-rope-lab/issues/new/choose)
