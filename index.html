@@ -11,6 +11,8 @@
 
 .track{padding-top:38px}.track #markers{height:37px}.current small{display:block;margin-top:5px;color:#a9d9c5;font-size:10.5px;line-height:1.45}
 
+.viewport-note .waiting{color:#ffdc9a;border-color:#9a794c;background:#493a28e8}
+.param small{display:block;margin-top:5px;color:#a4b8b7;font-size:10px;line-height:1.4}
 </style>
 
 </head>
@@ -22,16 +24,16 @@
 <aside class="panel controls"><div class="panel-title"><h3>训练参数</h3><button id="defaults" class="link">恢复默认</button></div><div class="tabbar" aria-label="参数分组"><button data-param="basic" aria-pressed="true">基础</button><button data-param="motion" aria-pressed="false">动作</button><button data-param="route" aria-pressed="false">路线</button></div><div id="params"></div><div class="direction-field" id="direction-field"><label for="direction">摇绳方向</label><select id="direction"><option value="1">同向 · 绳底顺着跑动方向</option><option value="-1">反向 · 绳底迎着跑动方向</option></select></div><div class="fixed"><i></i> 固定 2 名摇绳者 · 6 米绳</div></aside>
 <section class="panel stage" aria-label="三维模拟">
 <div class="scenetop"><div><span class="live-dot"></span><strong>训练场地</strong><span class="viewlabel"> / 3D</span></div><div class="view-actions"><select id="camera" aria-label="视角"></select><button id="expand" title="全屏" aria-label="全屏">⛶</button></div></div>
-<div class="viewport" id="viewport"><canvas id="canvas" tabindex="0" aria-label="三维训练场地，可拖动旋转，滚轮缩放"></canvas><div class="viewport-note"><span id="court-label">8 字轮转</span><span id="motion-label"></span></div><div class="failure" id="failure" role="status" hidden></div><div class="axis" id="axis" aria-hidden="true">↑ 场地前方</div><div class="overlay"><span>拖动旋转</span><span>滚轮缩放</span></div></div>
+<div class="viewport" id="viewport"><canvas id="canvas" tabindex="0" aria-label="三维训练场地，可拖动旋转，滚轮缩放"></canvas><div class="viewport-note"><span id="court-label">8 字轮转</span><span id="motion-label"></span><span id="route-distance"></span></div><div class="failure" id="failure" role="status" hidden></div><div class="axis" id="axis" aria-hidden="true">↑ 场地前方</div><div class="overlay"><span>拖动旋转</span><span>滚轮缩放</span></div></div>
 <div class="legend"><span class="mint">路线</span><span class="blue">等待队员</span><span class="yellow">当前队员</span><span class="orange">摇绳者</span><button id="layers" aria-expanded="false" aria-controls="layer-box">标记 ▾</button></div>
 <div id="layer-box" class="layer-box" hidden><label><input id="showRoute" type="checkbox" checked> 8 字路线</label><label><input id="showZone" type="checkbox" checked> 进出绳区域</label><label><input id="showLabels" type="checkbox" checked> 队员编号</label><label><input id="showTrace" type="checkbox"> 绳索轨迹</label></div>
 </section>
-<aside class="panel analysis"><div class="panel-title"><h3>教学分析</h3><span class="tag" id="status"></span></div><div class="current"><span>当前动作</span><strong id="current-step"></strong><p id="coaching"></p><small id="pace-guide"></small></div><div class="metrics"><div><span>实际绳速</span><strong id="period"></strong></div><div><span>当前跑速</span><strong id="interval"></strong></div><div><span>起跳时差</span><strong id="offset"></strong></div><div><span>绳触地占比</span><strong id="clearance"></strong></div></div><div class="stamina"><div class="stamina-title">体力 <span>摇绳负荷 <b id="load"></b></span></div><label>摇绳者 <output id="turner-value"></output><progress id="turner-energy" max="100" value="100"></progress></label><label>当前队员 <output id="runner-value"></output><progress id="runner-energy" max="100" value="100"></progress></label></div><div class="feedback"><span>场景要点</span><p id="finding"></p></div><div class="compare"><label for="comparison">对照实验</label><select id="comparison"></select><button id="baseline" hidden>查看同一时刻的标准组</button></div></aside>
+<aside class="panel analysis"><div class="panel-title"><h3>教学分析</h3><span class="tag" id="status"></span></div><div class="current"><span>当前动作</span><strong id="current-step"></strong><p id="coaching"></p><small id="pace-guide"></small></div><div class="metrics"><div><span>实际绳速</span><strong id="period"></strong></div><div><span>当前跑速</span><strong id="interval"></strong></div><div><span>累计转绳</span><strong id="laps"></strong></div><div><span>绳触地占比</span><strong id="clearance"></strong></div></div><div class="stamina"><div class="stamina-title">体力 <span>摇绳负荷 <b id="load"></b></span></div><label>摇绳者 <output id="turner-value"></output><progress id="turner-energy" max="100" value="100"></progress></label><label>当前队员 <output id="runner-value"></output><progress id="runner-energy" max="100" value="100"></progress></label></div><div class="feedback"><span>场景要点</span><p id="finding"></p></div><div class="compare"><label for="comparison">对照实验</label><select id="comparison"></select><button id="baseline" hidden>查看同一时刻的标准组</button></div></aside>
 </div>
 <section class="panel playback" aria-label="动作时间轴"><div class="playtop"><h3>动作时间轴</h3><div id="clock"></div></div><div class="track"><div id="markers"></div><input type="range" id="timeline" min="0" value="0" step="0.001" aria-label="时间轴"></div><div class="transport"><button id="reset" aria-label="回到开头" title="回到开头">↺</button><button id="prev" aria-label="上一帧" title="上一帧">▏◂</button><button id="play" class="primary" aria-label="播放">▶ 播放</button><button id="next" aria-label="下一帧" title="下一帧">▸▏</button><button id="retry" hidden>重看本次尝试</button><label class="rate-label">播放速度 <select id="rate" aria-label="播放速度"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select> ×</label><label class="loop"><input type="checkbox" id="loop" checked> 循环演示</label></div></section>
-<footer>教学示意模型 · 触地占比按绳索最低位估算 · 外圈会绕开摇绳站位 · 体力值反映模拟负荷</footer>
+<footer>教学示意模型 · 绳速和步速按教学模型估算 · 外圈会绕开摇绳站位 · 体力值反映模拟负荷</footer>
 </main>
-<dialog id="guide"><h3>如何使用训练实验室</h3><ol><li>点击播放，观察两名摇绳者与队员如何配合。每次只有一位队员进入越绳区，并在这一轮只跳一次。</li><li>切到俯视看 8 字路线，切到地面低视角看绳索扫过脚下的时机。可拖动、滚动或用方向键调整视角。</li><li>点时间轴上的动作标记定位进绳、起跳、过绳和出绳。用左右单步按钮逐帧检查，或用空格播放与暂停。触绳后绳和队员一起停住，可重看本次尝试。</li><li>从教学场景选择常见错误，或在对照实验中将标准组与实验组切换到同一时刻观察。</li></ol><form method="dialog"><button class="primary">开始观察</button></form></dialog>
+<dialog id="guide"><h3>如何使用训练实验室</h3><ol><li>点击播放，观察两名摇绳者与队员如何配合。常速下每圈一位队员越绳，高速错过窗口时会等下一圈。</li><li>切到俯视看 8 字路线，切到地面低视角看绳索扫过脚下的时机。可拖动、滚动或用方向键调整视角。</li><li>点时间轴上的动作标记定位进绳、起跳、过绳和出绳。用左右单步按钮逐帧检查，或用空格播放与暂停。高速时，队员可能等过一圈再试，视图会显示等候状态。实际触绳时可重看本次尝试。</li><li>从教学场景选择常见错误，或在对照实验中将标准组与实验组切换到同一时刻观察。</li></ol><form method="dialog"><button class="primary">开始观察</button></form></dialog>
 <script>
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -39,15 +41,15 @@ const TAU = 2 * Math.PI;
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const mod = (n, d) => ((n % d) + d) % d;
 const lerp = (a, b, t) => a + (b - a) * t;
-const defaults = {count:8,rpm:100,speed:2.9,direction:1,span:4.8,height:170,jump:18,gap:.8,offset:0,phase:0,amplitude:100,width:4.35,depth:2.65,entry:0,pause:0,exit:1};
+const defaults = {count:8,frequency:1.6,direction:1,span:4.8,height:170,jump:18,gap:.8,offset:0,phase:0,amplitude:100,width:3.12,depth:1.45,angle:47,entry:0,pause:0,exit:1};
 const schema = {
-  basic:[['count','跳绳队员',1,20,1,'人'],['rpm','摇绳频率',30,220,1,'rpm'],['speed','冲入目标速度',.5,4.5,.1,'m/s'],['span','摇绳者站距',2,5.8,.05,'m']],
+  basic:[['count','跳绳队员',1,20,1,'人'],['frequency','摇绳频率',.5,3.7,.1,'次/秒'],['span','摇绳者站距',2,5.8,.05,'m']],
   motion:[['height','队员身高',120,200,1,'cm'],['jump','跳跃高度',3,35,1,'cm'],['offset','起跳偏移',-250,250,10,'ms'],['phase','摇绳相位差',-90,90,5,'°'],['amplitude','摇绳幅度',50,150,5,'%']],
-  route:[['gap','队列初始间距',.4,2,.1,'m'],['width','路线横向半宽',2.5,6.5,.1,'m'],['depth','路线前后半宽',1.5,4.5,.1,'m']]
+  route:[['gap','队列初始间距',.4,2,.1,'m'],['width','路线横向半宽',2.5,6.5,.05,'m'],['depth','路线前后半宽',1.2,4.5,.05,'m'],['angle','进绳角度',30,85,1,'°']]
 };
 const cases = {
   standard:['标准轮转',{},'观察绳索扫过脚下后，队员怎样落地并继续向前。'],
-  slow:['慢速入门',{count:4,rpm:55,speed:1.7},'降低摇绳和跑动速度，先辨认进绳与起跳的先后关系。'],
+  slow:['慢速入门',{count:4,frequency:.9},'降低摇绳和跑动速度，先辨认进绳与起跳的先后关系。'],
   entryEarly:['进绳过早',{entry:-.19},'进入窗口提前，留意队员在绳区等待的时间。'],
   entryLate:['进绳过晚',{entry:.18},'迟到的队员缩短了进绳到起跳之间的准备时间。'],
   takeoffEarly:['起跳过早',{offset:-180},'绳索到达脚下之前，队员已越过腾空最高点。'],
@@ -60,11 +62,11 @@ const cases = {
   small:['路线过短',{width:2.5,depth:1.5},'回流和等待的空间变窄，观察外圈的人群分布。'],
   crowded:['队列拥堵',{count:20,gap:.4,width:2.8,depth:1.6},'队员增多且间距缩短，观察外圈的拥挤程度。'],
   async:['摇绳不同步',{phase:65,amplitude:75},'绳的两端扫过低位的时刻不同，观察绳索倾斜和越绳余量。'],
-  fast:['高绳速 · 跟不上',{rpm:180},'摇绳越快，队员能用来冲入的时间越短。试着加快冲入速度，比较失误出现的位置。'],
+  fast:['高绳速 · 等下一圈',{frequency:2.8},'观察同一名队员怎样在绳区外等过一圈，等到下一次机会才冲入。'],
   reverse:['反向摇绳',{direction:-1},'绳底迎着队员扫来。用侧视角看队员还能否迎着来绳冲入。'],
   tight:['摇绳者站得过近',{span:2.8},'绳子在地面的拖扫范围加大，观察足部更早遭遇绳索。'],
   wide:['摇绳者站得过远',{span:5.5},'手端拉得更紧，更费力，且绳中段可能扫不到地面。'],
-  endurance:['高节奏耐力',{count:3,rpm:122,speed:4.1,span:4.8},'从满体力开始连续轮转，观察摇绳频率和冲入速度如何随体力减弱。']
+  endurance:['高节奏耐力',{count:3,frequency:2.4,span:4.8},'从满体力开始连续轮转，观察摇绳频率和冲入速度如何随体力减弱。']
 };
 const comparisons = {
   none:['选择对照主题',null], timing:['起跳时机','takeoffLate'], jump:['跳跃高度','low'],
@@ -79,9 +81,11 @@ const steps = {
   cross:['过绳落地','绳过脚下后向前落地，保持跑动。'],
   leave:['出绳交接','落地继续向前跑，完全离开绳区再交接。'],
   hit:['触绳失误','绳和队员停在首次接触的位置。可用时间轴回看。'],
-  blocked:['未赶上进绳窗口','绳已回到低位，队员还没到越绳点，本次尝试停止。']
+  blocked:['未赶上进绳窗口','绳回到低位时，队员仍未到达越绳点。'],
+  wait:['等下一圈','本圈未起跑。这名队员留在绳区外，继续观察下一次窗口。'],
+  hold:['绳区外等待','当前方向或节奏下没有合适的进绳窗口。队员在绳区外观察，绳继续转。']
 };
-const state = {p:{...defaults}, scenario:'standard', compare:'none', baseline:false, group:'basic', camera:'iso', yaw:-.43, pitch:.77, zoom:1, time:0, playing:false, rate:1, model:null};
+const state = {seed:Math.floor(Math.random()*0xffffffff),p:{...defaults}, scenario:'standard', compare:'none', baseline:false, group:'basic', camera:'iso', yaw:-.43, pitch:.77, zoom:1, time:0, playing:false, rate:1, model:null};
 const canvas = $('canvas');
 const ctx = canvas.getContext('2d');
 const COLORS = {mint:'#77e2b7',blue:'#87a9ff',yellow:'#ffdb77',orange:'#ffae87'};
@@ -99,29 +103,60 @@ function mul(a,s) { return V(a.x*s,a.y*s,a.z*s); }
 function dot(a,b) { return a.x*b.x+a.y*b.y+a.z*b.z; }
 function cross(a,b) { return V(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x); }
 function norm(a) { return mul(a,1/(Math.hypot(a.x,a.y,a.z)||1)); }
-function courtPoint(u,p) {
-  const a=Math.sin(u);
-  const requested=p.width*a*(.23+.77*a*a);
-  const bypass=Math.max(0,p.span/2+1.1-p.width)*a**7;
-  return V(requested+bypass,0,p.depth*Math.sin(2*u));
+function routeCurve(p) {
+  const extent=Math.max(p.width,p.span/2+.78);
+  const angle=p.angle*Math.PI/180;
+  // Zero acceleration at the crossing. At the far turn x' and z'' are zero
+  // so reflecting the curve there gives matching velocity and curvature.
+  const lead=Math.min(extent*.22,p.depth*.43/Math.max(.12,Math.sin(angle)));
+  const x=lead*Math.cos(angle), z=lead*Math.sin(angle);
+  const shoulder=Math.min(extent*.4,p.depth*.32);
+  const weights=(t)=>{
+    const q=1-t;
+    return [5*t*q**4,10*t*t*q**3,10*t**3*q*q,5*t**4*q,t**5];
+  };
+  // Set the outer controls by the requested maximum depth rather than
+  // pulling the path towards the turners with a local lateral offset.
+  let low=0,high=p.depth*2;
+  for(let k=0;k<16;k++) {
+    const g=(low+high)/2;
+    let depth=0;
+    for(let i=1;i<40;i++) {
+      const [a,b,c,d]=weights(i/40);
+      depth=Math.max(depth,(a+2*b)*z+(2*c+d)*g);
+    }
+    if(depth<p.depth) low=g; else high=g;
+  }
+  const g=(low+high)/2;
+  return function point(u) {
+    const turn=mod(u,TAU)/(Math.PI/2);
+    const quarter=Math.min(3,Math.floor(turn));
+    const t=quarter%2===0?turn-quarter:quarter+1-turn;
+    const [a,b,c,d,e]=weights(t);
+    const offsetX=(a+2*b)*x+c*(extent-shoulder)+(d+e)*extent;
+    const offsetZ=(a+2*b)*z+(2*c+d)*g;
+    return V(quarter<2?offsetX:-offsetX,0,quarter%2===0?offsetZ:-offsetZ);
+  };
 }
 function buildTrack(p) {
+  const point=routeCurve(p);
+  const divisions=512;
   const samples = [0];
-  let prev = courtPoint(0,p);
-  for (let i=1;i<=360;i++) {
-    const now = courtPoint(i*TAU/360,p);
+  let prev = point(0);
+  for (let i=1;i<=divisions;i++) {
+    const now = point(i*TAU/divisions);
     samples.push(samples[i-1]+Math.hypot(now.x-prev.x,now.z-prev.z));
     prev=now;
   }
   const length = samples.at(-1);
   function at(s) {
     const d = mod(s,length);
-    let lo=0,hi=360;
+    let lo=0,hi=divisions;
     while (hi-lo>1) {
       const mid=(lo+hi)>>1;
       if(samples[mid]>d) hi=mid; else lo=mid;
     }
-    return courtPoint((lo+(d-samples[lo])/(samples[hi]-samples[lo]))*TAU/360,p);
+    return point((lo+(d-samples[lo])/(samples[hi]-samples[lo]))*TAU/divisions);
   }
   return {length,at};
 }
@@ -146,37 +181,103 @@ const ROPE_LENGTH=6;
 const ROPE_THICKNESS=.018;
 const SWING_STEPS=48;
 const SOLVER_STEP=1/360;
-const PARTS={shoe:'脚部',shin:'小腿',thigh:'大腿',hips:'髋部',shirt:'躯干',head:'头部',upperArm:'上臂',forearm:'前臂',hand:'手部'};
+const PARTS={shoe:'脚部',shin:'小腿',thigh:'大腿',hips:'髋部',shirt:'躯干',sleeve:'肩部',head:'头部',upperArm:'上臂',forearm:'前臂',hand:'手部'};
 
-function modelFor(p) {
-  const period=60/p.rpm;
+function chance(seed, slot, cycle) {
+  let n=(seed^Math.imul(slot+1,0x9e3779b1)^Math.imul(cycle+1,0x85ebca6b))>>>0;
+  n=Math.imul(n^(n>>>16),0x7feb352d);
+  n=Math.imul(n^(n>>>15),0x846ca68b);
+  return ((n^(n>>>16))>>>0)/4294967296;
+}
+function edgeOfSwing(track,ropeR,p) {
+  const maximum=track.length*.225;
+  for(let d=1.2;d<=maximum;d+=.035) {
+    const q=track.at(d);
+    const x=Math.max(0,Math.abs(q.x)-.29);
+    const sweep=ropeR*Math.max(0,Math.cos(Math.PI*x/p.span))+.105*p.amplitude/100;
+    if(q.z>sweep+.24||x>p.span/2+.06) return d;
+  }
+  return maximum;
+}
+function floorContact(p,ropeR) {
+  const probe={start:0,rhythm:1};
+  const samples=Array.from({length:SWING_STEPS+1},(_,i)=>ropeAt(i/SWING_STEPS,0,{p,ropeR},probe));
+  return samples.filter(v=>v.y<=ROPE_THICKNESS+.012).length/samples.length;
+}
+function angleBounds(p,contact) {
+  const clearAcross=Math.max(.45,p.span*.46-.30-p.span*contact*.11);
+  const sweepDepth=.58+1.13*contact;
+  const min=clamp(Math.ceil(Math.atan2(sweepDepth,clearAcross)*180/Math.PI)+5,20,70);
+  return {min,max:Math.min(85,Math.max(min+10,Math.round(84-8*contact)))};
+}
+function modelFor(settings,seed=state.seed) {
+  const period=1/settings.frequency;
+  const ropeR=ropeRadius(ROPE_LENGTH,settings.span);
+  const contact=floorContact(settings,ropeR);
+  const limits=angleBounds(settings,contact);
+  const p={...settings,angle:clamp(settings.angle,limits.min,limits.max)};
   const track=buildTrack(p);
-  const ropeR=ropeRadius(ROPE_LENGTH,p.span);
-  const cycles=Math.max(3,Math.ceil(Math.max(1.55,1.45/p.speed+p.gap/p.speed)/period));
-  const drive=Math.max(0,p.rpm-75);
+  const gate=edgeOfSwing(track,ropeR,p);
+  const cycles=p.count===1?3:1;
+  const drive=Math.max(0,p.frequency-1.25);
   const tension=Math.max(0,(p.span-3.5)/2);
-  const drain=(.10+drive*.014)*(1+tension*1.65)*p.amplitude/100;
-  const volume=(.45+drive*.018)*(0.5+p.speed/3);
-  const m={p,period,track,ropeR,cycles,drain,volume,slots:[],resolved:new Map()};
-  const count=Math.max(p.count*3,Math.min(64,Math.ceil(75/(cycles*period))));
-  let start=0;
+  const drain=(.10+drive*.84)*(1+tension*1.65)*p.amplitude/100;
+  const volume=.48+drive*1.25;
+  const m={p,period,track,ropeR,cycles,drain,volume,contact,limits,slots:[],resolved:new Map()};
+  const count=Math.max(p.count*4,Math.min(115,Math.ceil(70/(cycles*period))));
+  const deliberate=p.entry!==0||p.offset!==0||p.pause!==0||p.exit!==1||p.jump<8;
+  let start=0,lap=0;
   for(let i=0;i<count;i++) {
     const turnerEnergy=Math.max(8,100-start*drain);
-    const rhythm=period/(.63+.37*turnerEnergy/100);
-    const effort=(start*volume+Math.floor(i/p.count)*1.9)/(1+(p.count-1)*.21);
+    const rhythm=period/(.62+.38*turnerEnergy/100);
+    const frequency=1/rhythm;
+    const effort=(start*volume+Math.floor(i/p.count)*1.5)/(1+(p.count-1)*.23);
     const runnerEnergy=Math.max(9,100-effort);
-    const speed=p.speed*(.43+.57*runnerEnergy/100);
-      const launch=Math.max(.018,rhythm*.19+p.entry);
-    const gate=1.12;
-    const apex=rhythm+p.offset/1000+.045;
+    const plan={i,start,lap,rhythm,gate,clear:gate,turnerEnergy,runnerEnergy,deliberate};
+    const opening=openingPhase(m,plan);
+    const ramp=Math.min(.105,rhythm*.16);
+    const approach=(1-opening)*rhythm;
+    const speedNeeded=gate/accelDistance(approach,ramp);
+    const ceiling=10.9*(.64+.36*runnerEnergy/100);
+    const hold=!deliberate&&(p.direction<0||speedNeeded>ceiling);
+    const risk=clamp((frequency-1.9)*.42+(frequency>1.9?(100-runnerEnergy)*.0035:0),0,.72);
+    const waited=Number(!deliberate&&!hold&&chance(seed,i,0)<risk);
+    const low=(waited+1)*rhythm;
+    const launch=Math.max(.012,(waited+opening)*rhythm+p.entry);
+    const speed=Math.min(speedNeeded,ceiling);
+    const apex=low+p.offset/1000+Math.min(.04,rhythm*.06);
     const lift=Math.sqrt(2*p.jump/100/9.81);
-    m.slots.push({i,start,end:start+cycles*rhythm,rhythm,turnerEnergy,runnerEnergy,speed,launch,gate,apex,lift});
-    start+=cycles*rhythm;
+    const laps=hold?1:waited+cycles;
+    const duration=laps*rhythm;
+    const exitAt=start+low+Math.max(gate*p.exit/speed+.015,apex-low+lift);
+    Object.assign(plan,{end:start+duration,launch,apex,lift,ramp,low,speed,hold,risk,waited,exitAt});
+    m.slots.push(plan);
+    // Keep the same participant at the gate until the geometry/pace permits a turn.
+    plan.turn=i===0?0:m.slots[i-1].turn+Number(!m.slots[i-1].hold);
+    start+=duration;
+    lap+=laps;
   }
-  m.duration=start;
-  const bottom=Array.from({length:SWING_STEPS+1},(_,i)=>ropeAt(i/SWING_STEPS,m.slots[0].rhythm,m,m.slots[0]));
-  m.contact=bottom.filter(v=>v.y<=ROPE_THICKNESS+.012).length/bottom.length;
+  const finalPlan=m.slots.at(-1);
+  if(!finalPlan.hold) finalPlan.end=Math.max(finalPlan.end,finalPlan.exitAt+.04);
+  m.duration=finalPlan.end;
+  m.turns=[];
+  for(const plan of m.slots) {
+    if(!m.turns[plan.turn]) m.turns[plan.turn]={first:plan,last:plan};
+    m.turns[plan.turn].last=plan;
+  }
   return m;
+}
+function openingPhase(m,plan) {
+  for(let i=3;i<35;i++) {
+    const phase=i/100;
+    const here=ropeAt(.5,plan.start+phase*plan.rhythm,m,plan);
+    const next=ropeAt(.5,plan.start+(phase+.01)*plan.rhythm,m,plan);
+    if(here.y>=.18&&next.y>here.y) return phase;
+  }
+  return .15;
+}
+function accelDistance(elapsed,ramp) {
+  return elapsed-ramp*(1-Math.exp(-elapsed/ramp));
 }
 function slotAt(t,m) {
   let first=0,last=m.slots.length-1;
@@ -196,83 +297,99 @@ function ropeAt(u,t,m,plan=slotAt(t,m)) {
   return V((u-.5)*p.span,y,p.direction*(wrist+bow)*Math.sin(spin));
 }
 function runDistance(t,plan,m) {
+  if(plan.hold) return 0;
   const elapsed=Math.max(0,t-plan.start-plan.launch-m.p.pause);
-  const ramp=.105;
-  return plan.speed*(elapsed-ramp*(1-Math.exp(-elapsed/ramp)));
+  return plan.speed*accelDistance(elapsed,plan.ramp);
 }
 function entryDistance(t,plan,m) {
   const advance=runDistance(t,plan,m)-plan.gate;
   return advance>0?advance/m.p.exit:advance;
 }
 function airAt(t,plan,m) {
+  if(plan.hold) return 0;
   const apex=plan.start+plan.apex;
   if(Math.abs(t-apex)>=plan.lift) return 0;
   const position=entryDistance(apex-plan.lift,plan,m);
-  if(position<-.85||position>.66) return 0;
+  if(position<-(plan.deliberate?.85:2.45)||position>1.2) return 0;
   return Math.max(0,m.p.jump/100-4.905*(t-apex)**2);
+}
+function activeMovement(t,plan,m) {
+  const elapsed=t-plan.start-plan.launch-m.p.pause;
+  const distance=entryDistance(t,plan,m);
+  const along=clamp(distance,-plan.gate,plan.clear);
+  const air=airAt(t,plan,m);
+  const pace=!plan.hold&&elapsed>0&&along<plan.clear
+    ?plan.speed*(1-Math.exp(-elapsed/plan.ramp))/(along>0?m.p.exit:1):0;
+  return {along,air,pace,charging:pace>0&&along<.02};
 }
 function runnerAt(t,id,m,plan=slotAt(t,m)) {
   const {p,track}=m;
   const half=track.length/2;
-  const round=Math.floor((plan.i-id)/p.count);
-  const before=m.slots[round*p.count+id];
-  const after=m.slots[(round+1)*p.count+id];
-  const isActive=plan.i%p.count===id;
-  let along,air=0,pace=0,charging=false;
-  const clear=Math.min(3.05,half*.33);
-  if(isActive) {
-    const elapsed=t-plan.start-plan.launch-p.pause;
-    const distance=entryDistance(t,plan,m);
-    const raw=clamp(distance,-plan.gate,clear);
-    along=round*half+raw;
-    air=airAt(t,plan,m);
-    pace=elapsed>0&&raw<clear?plan.speed*(1-Math.exp(-elapsed/.105))/(raw>0?p.exit:1):0;
-    charging=elapsed>=0&&raw<.02&&air===0;
+  const round=Math.floor((plan.turn-id)/p.count);
+  const before=m.turns[round*p.count+id]?.last;
+  const after=m.turns[(round+1)*p.count+id]?.first;
+  const isActive=plan.turn%p.count===id;
+  const release=before?.exitAt??-m.period*m.cycles*(p.count-id);
+  let move;
+  if(isActive&&!(p.count===1&&!plan.hold&&t>=plan.exitAt&&after)) {
+    move=activeMovement(t,plan,m);
+  } else if(!isActive&&before&&!before.hold&&t<release) {
+    // The preceding jumper can still be coming down as the next one starts.
+    move=activeMovement(t,before,m);
   } else {
-    const from=before?.end??-m.period*m.cycles*(p.count-id);
-    const to=after?.start??(m.duration+(id+1)*m.period*m.cycles);
-    const progress=clamp((t-from)/(to-from),0,1);
-    const gapWeight=clamp((p.gap-.8)*.16,-.07,.2);
-    const nextGate=after?.gate??1.12;
-    const finalApproach=clamp(1-(to-t)/.30,0,1);
-    const waiting=Math.min(2.55,half*.34);
-    along=round*half+lerp(clear,half-waiting,progress+gapWeight*Math.sin(Math.PI*progress))+Math.max(0,waiting-nextGate)*finalApproach**2;
-    pace=clamp((half-nextGate-clear)/(to-from),0,p.speed);
+    const arrival=after?.start??(m.duration+(id+1)*m.period*m.cycles);
+    const span=Math.max(.001,arrival-release);
+    const progress=clamp((t-release)/span,0,1);
+    const gapWeight=clamp((p.gap-.8)*.14,-.06,.16);
+    const outer=Math.max(0,half-(after?.gate??plan.gate)-plan.clear);
+    const along=plan.clear+outer*(progress+gapWeight*Math.sin(Math.PI*progress));
+    move={along,air:0,pace:progress<1?outer/span:0,charging:false};
   }
+  const along=round*half+move.along;
   const point=track.at(along);
-  const forward=norm(sub(track.at(along+.035),point));
-  return {point,forward,air,along,pace,charging};
+  const forward=norm(sub(track.at(along+.03),track.at(along-.03)));
+  return {...move,point,forward,along};
 }
 function personRig(runner,height,endpoint) {
   const {point,forward,air,along,pace,charging}=runner;
   const side=V(forward.z,0,-forward.x);
   const speed=Math.min(1,pace/2.6);
-  const lean=charging?.23*speed:.075*speed;
-  const stride=Math.sin(along*TAU/1.22)*speed*(air>0?.23:1);
-  const hips=add(point,V(0,air+height*.51-(air>0?.043:0),0));
-  const chest=add(add(point,V(0,air+height*.765-(air>0?.045:0),0)),mul(forward,lean));
+  const tuck=clamp(air/.16,0,1);
+  const lean=lerp(charging?.23:.075,.045,tuck)*speed;
+  const stride=Math.sin(along*TAU/1.22)*speed*(1-.77*tuck);
+  const hips=add(point,V(0,air+height*.51-.043*tuck,0));
+  const chest=add(add(point,V(0,air+height*.765-.045*tuck,0)),mul(forward,lean));
   const neck=add(chest,V(0,height*.071,0));
   const head=add(neck,V(0,height*.076,0));
   const parts=[];
   const part=(kind,a,b,r,tip=r)=>parts.push({kind,a,b,r,tip});
   part('hips',add(hips,V(0,-.06,0)),add(hips,V(0,.075,0)),.119,.127);
   part('shirt',hips,chest,.146,.197);
+  Object.assign(parts.at(-1),{side,forward,depth:.62});
   part('head',add(head,V(0,-.03,0)),add(head,V(0,.055,0)),.095,.103);
   for(const sign of [-1,1]) {
     const hip=add(hips,mul(side,sign*.091));
     const swing=stride*sign;
-    const up=air>0?.005:Math.max(0,-swing)*.118;
-    const shoe=add(add(point,mul(side,sign*.106)),add(V(0,air+.069+up,0),mul(forward,swing*.31+(air>0?.01:0))));
-    const knee=add(add(hip,V(0,-height*.224,0)),mul(forward,swing*.22+(air>0?.115:.043)));
+    const up=lerp(Math.max(0,-swing)*.118,.15,tuck);
+    const shoe=add(add(point,mul(side,sign*.106)),add(V(0,air+.069+up,0),mul(forward,swing*.31-.13*tuck)));
+    const knee=add(add(hip,V(0,-height*.224,0)),mul(forward,swing*.22+.043+.23*tuck));
     part('thigh',hip,knee,.074,.061);
     part('shin',knee,add(shoe,V(0,.04,0)),.058,.045);
     part('shoe',add(shoe,mul(forward,-.047)),add(shoe,mul(forward,.091)),.056,.053);
-    const shoulder=add(chest,mul(side,sign*.151));
-    const elbow=add(add(shoulder,V(0,-.218,0)),mul(forward,endpoint?.035:-swing*.24-.065));
+    const scale=height/1.7;
+    const lateral=mul(side,sign);
+    const shoulder=add(chest,mul(lateral,.254));
     const grip=Boolean(endpoint&&sign===1);
-    const hand=grip?endpoint:add(add(elbow,V(0,charging?-.018:-.109,0)),mul(forward,charging?.236:.14));
-    part('upperArm',shoulder,elbow,.067,.048);
-    part('forearm',elbow,hand,.046,.033);
+    const swingAngle=(swing*1.22+.28)*scale;
+    const stance=charging?.82:.55;
+    const elbow=add(shoulder,add(mul(lateral,.032),
+      add(V(0,-.255*scale*Math.cos(swingAngle),0),mul(forward,grip?.184:-.255*scale*Math.sin(swingAngle)))));
+    const hand=grip?endpoint:add(elbow,add(mul(lateral,.014),
+      add(V(0,-.215*scale*Math.cos(stance+swingAngle),0),mul(forward,.215*scale*Math.sin(stance+swingAngle)))));
+    const sleeve=add(chest,add(mul(lateral,.179),V(0,.004,0)));
+    part('sleeve',sleeve,shoulder,.054,.049);
+    part('upperArm',shoulder,elbow,.049,.037);
+    part('forearm',elbow,hand,.037,.030);
     part('hand',hand,add(hand,V(0,-.027,0)),.038,.034);
     if(grip) parts.at(-1).grip=true;
   }
@@ -290,7 +407,10 @@ function segmentNearest(p,q,a,b) {
   return {d:dot(delta,delta),rope,t};
 }
 function poseAt(t,m,plan=slotAt(t,m),nearOnly=false) {
-  const slot=plan.i%m.p.count;
+  const previous=m.slots[plan.i-1];
+  const departing=previous&&!previous.hold&&previous.turn!==plan.turn&&t<previous.exitAt;
+  const highlight=departing&&!plan.hold&&!plan.waited&&t<plan.start+plan.launch?previous:plan;
+  const slot=highlight.turn%m.p.count;
   const rope=Array.from({length:SWING_STEPS+1},(_,i)=>ropeAt(i/SWING_STEPS,t,m,plan));
   const people=Array.from({length:m.p.count},(_,i)=>{
     const runner=runnerAt(t,i,m,plan);
@@ -304,7 +424,7 @@ function poseAt(t,m,plan=slotAt(t,m),nearOnly=false) {
     const runner={point,forward:V(-sign,0,0),air:0,pace:0,along:0};
     people.push({i:sign<0?'A':'B',runner,endpoint,...personRig(runner,1.69,endpoint),color:COLORS.orange});
   }
-  return {plan,slot,rope,people,current:people[slot].runner};
+  return {plan,highlight,slot,rope,people,current:people[slot].runner};
 }
 function collisionAt(t,m,plan) {
   const pose=poseAt(t,m,plan,true);
@@ -312,8 +432,10 @@ function collisionAt(t,m,plan) {
     const {point}=person.runner;
     if(Math.abs(point.x)>m.p.span/2+.55||Math.abs(point.z)>m.ropeR+.72) continue;
     for(const part of person.parts) {
-      const xmin=Math.min(part.a.x,part.b.x)-Math.max(part.r,part.tip)-ROPE_THICKNESS-.013;
-      const xmax=Math.max(part.a.x,part.b.x)+Math.max(part.r,part.tip)+ROPE_THICKNESS+.013;
+      const shapeScale=part.depth?1.30:1;
+      const bound=Math.max(part.r,part.tip)*shapeScale+ROPE_THICKNESS+.013;
+      const xmin=Math.min(part.a.x,part.b.x)-bound;
+      const xmax=Math.max(part.a.x,part.b.x)+bound;
       const first=Math.max(1,Math.floor((xmin/m.p.span+.5)*SWING_STEPS));
       const last=Math.min(SWING_STEPS,Math.ceil((xmax/m.p.span+.5)*SWING_STEPS)+1);
       for(let i=first;i<=last;i++) {
@@ -321,12 +443,13 @@ function collisionAt(t,m,plan) {
         if(person.endpoint&&(part.kind==='hand'||part.kind==='forearm')&&
           (person.i==='A'?i<=3:i>SWING_STEPS-3)) continue;
         const a=pose.rope[i-1],b=pose.rope[i];
-        const r=Math.max(part.r,part.tip)+ROPE_THICKNESS+.006;
+        const r=bound;
         if(Math.max(a.x,b.x)+r<Math.min(part.a.x,part.b.x)||Math.min(a.x,b.x)-r>Math.max(part.a.x,part.b.x)||
           Math.max(a.y,b.y)+r<Math.min(part.a.y,part.b.y)||Math.min(a.y,b.y)-r>Math.max(part.a.y,part.b.y)||
           Math.max(a.z,b.z)+r<Math.min(part.a.z,part.b.z)||Math.min(a.z,b.z)-r>Math.max(part.a.z,part.b.z)) continue;
-        const hit=segmentNearest(a,b,part.a,part.b);
-        if(hit.d<=(lerp(part.r,part.tip,hit.t)+ROPE_THICKNESS+.006)**2) return {point:hit.rope,part:part.kind,id:person.i};
+        const scale=part.depth?point=>add(point,mul(part.forward,dot(point,part.forward)*(1/part.depth-1))):point=>point;
+        const hit=segmentNearest(scale(a),scale(b),scale(part.a),scale(part.b));
+        if(hit.d<=(lerp(part.r,part.tip,hit.t)*shapeScale+ROPE_THICKNESS+.006)**2) return {point:part.depth?add(hit.rope,mul(part.forward,dot(hit.rope,part.forward)*(part.depth-1))):hit.rope,part:part.kind,id:person.i};
       }
     }
   }
@@ -336,8 +459,8 @@ function resultFor(plan,m) {
   if(m.resolved.has(plan.i)) return m.resolved.get(plan.i);
   let result=null;
   let last=plan.start;
-  const crossing=plan.start+plan.rhythm;
-  const missed=entryDistance(crossing,plan,m)<-.13;
+  const crossing=plan.start+plan.low;
+  const missed=plan.deliberate&&!plan.hold&&entryDistance(crossing,plan,m)<-.13;
   const end=missed?crossing:plan.end;
   for(let t=plan.start;t<=end;t+=SOLVER_STEP) {
     const hit=collisionAt(t,m,plan);
@@ -354,7 +477,7 @@ function resultFor(plan,m) {
   }
   if(!result&&missed) {
     const stop=crossing;
-    result={time:stop,blocked:true,id:plan.i%m.p.count,point:runnerAt(stop,plan.i%m.p.count,m,plan).point};
+    result={time:stop,blocked:true,id:plan.turn%m.p.count,point:runnerAt(stop,plan.turn%m.p.count,m,plan).point};
   }
   m.resolved.set(plan.i,result);
   return result;
@@ -378,17 +501,31 @@ function snapshot(t,m) {
   const hit=result&&t>=result.time-1e-7?result:null;
   const simTime=hit?hit.time:t;
   const s=poseAt(simTime,m,plan);
-  const rel=simTime-plan.start;
+  const rel=simTime-s.highlight.start;
   let step='ready';
   if(hit) step=hit.blocked?'blocked':'hit';
-  else if(rel>=plan.apex+plan.lift&&entryDistance(simTime,plan,m)>.8) step='leave';
+  else if(plan.hold) step='hold';
+  else if(rel<plan.waited*plan.rhythm) step='wait';
+  else if(rel>=s.highlight.apex+s.highlight.lift&&entryDistance(simTime,s.highlight,m)>.64) step='leave';
   else if(s.current.air>0) step='lift';
-  else if(rel>plan.apex) step='cross';
+  else if(rel>s.highlight.apex) step='cross';
   else if(s.current.charging) step='enter';
   return {...s,step,hit,time:simTime};
 }
 
 
+function updateAngleControl() {
+  const slider=$('param-angle');
+  if(slider&&state.model) {
+    const {limits,p}=state.model;
+    slider.min=limits.min; slider.max=limits.max; slider.value=p.angle;
+    slider.setAttribute('aria-valuetext',p.angle+'°');
+    const note=$('angle-range');
+    if(note) note.textContent='相对绳轴 · 当前范围 '+limits.min+'°–'+limits.max+'°';
+    const value=slider.parentElement.querySelector('output');
+    if(value) value.value=p.angle+'°';
+  }
+}
 function renderParams() {
   $('params').replaceChildren();
   $('direction-field').hidden=state.group!=='basic';
@@ -413,14 +550,18 @@ function renderParams() {
       state.p[key]=Number(input.value); update(); recalculate();
     });
     item.append(caption,input);
+    if(key==='angle') { const note=document.createElement('small');note.id='angle-range';item.append(note); }
     $('params').append(item);
   }
+  updateAngleControl();
 }
 function recalculate() {
   playback(false);
   state.model=modelFor(state.baseline?defaults:state.p);
   state.time=clamp(state.time,0,state.model.duration);
   $('timeline').max=state.model.duration;
+  state.p.angle=state.baseline?state.p.angle:state.model.p.angle;
+  updateAngleControl();
   eventKey='';
   update();
 }
@@ -446,7 +587,18 @@ function showEvents(m,s) {
   const marks=$('markers');
   marks.replaceChildren();
   const failure=resultFor(plan,m);
-  const events=[['冲入',plan.launch+m.p.pause],['起跳',plan.apex-plan.lift],['绳过低位',plan.rhythm],['落地',plan.apex+plan.lift],['出绳',plan.launch+m.p.pause+.105+(plan.gate+.8*m.p.exit)/plan.speed]];
+  const events=Array.from({length:plan.waited},(_,i)=>['等下一圈',i*plan.rhythm]);
+  if(!plan.hold) {
+    events.push(['冲入',plan.launch+m.p.pause],['起跳',plan.apex-plan.lift],['本棒越绳',plan.low]);
+    if(plan.start+plan.apex+plan.lift<plan.end) events.push(['落地',plan.apex+plan.lift]);
+  }
+  const previous=m.slots[plan.i-1];
+  if(previous&&!previous.hold) {
+    const landing=previous.start+previous.apex+previous.lift-plan.start;
+    const cleared=previous.exitAt-plan.start;
+    if(landing>0&&landing<plan.end-plan.start) events.push(['前棒落地',landing]);
+    if(cleared>-.001&&cleared<plan.end-plan.start) events.push(['前棒出绳',Math.max(0,cleared)]);
+  }
   if(failure) events.push([failure.blocked?'错过':'触绳',failure.time-plan.start]);
   const rowEnd=[-.3,-.3];
   for(const [label,rel] of events.sort((a,b)=>a[1]-b[1])) {
@@ -476,18 +628,18 @@ function update() {
   if(hit&&state.playing) {state.time=hit.time;playback(false);}
   const step=steps[s.step];
   const ropeLoad=m.drain>1.25?'高':m.drain>.65?'中':'低';
-  $('status').textContent=hit?(hit.blocked?'进绳失败':'触绳停绳'):'第 '+(plan.i+1)+' 次尝试';
+  $('route-distance').textContent='8 字 '+m.track.length.toFixed(1)+' m · 进出绳 '+(2*plan.gate).toFixed(1)+' m';
+  $('status').textContent=hit?(hit.blocked?'进绳失败':'触绳停绳'):'第 '+(plan.turn+1)+' 棒';
   $('status').classList.toggle('warn',Boolean(hit));
+  $('motion-label').classList.toggle('waiting',s.step==='wait'||s.step==='hold');
   $('current-step').textContent=step[0];
   $('coaching').textContent=step[1];
-  $('period').textContent=(60/plan.rhythm).toFixed(0)+' rpm';
+  $('period').textContent=(1/plan.rhythm).toFixed(2)+' 次/秒';
   $('interval').textContent=s.current.pace.toFixed(1)+' m/s';
-  $('offset').textContent=(m.p.offset>0?'+':'')+m.p.offset+' ms';
+  const completed=Math.max(0,Math.floor((s.time-plan.start+1e-8)/plan.rhythm));
+  $('laps').textContent=(plan.lap+completed)+' 圈';
   $('clearance').textContent=Math.round(m.contact*100)+'%';
-  const window=Math.max(.001,plan.rhythm-plan.launch-m.p.pause);
-  const approach=window-.105*(1-Math.exp(-window/.105));
-  const required=plan.gate/approach;
-  $('pace-guide').textContent='本次低位前到达越绳点约需 '+(required<12?required.toFixed(1)+' m/s':'更早起跑')+'。';
+  $('pace-guide').textContent=plan.hold?(m.p.direction<0?'绳底迎面扫来，队员留在绳区外。':'所需冲入速度超过当前体力能支持的速度。'):s.step==='wait'?'本棒正在等第 '+(completed+1)+' 圈，绳会继续转。':'预计冲入 '+plan.speed.toFixed(1)+' m/s'+(plan.waited?' · 本棒先等 '+plan.waited+' 圈':'');
   $('load').textContent=ropeLoad;
   $('turner-energy').value=plan.turnerEnergy;
   $('runner-energy').value=plan.runnerEnergy;
@@ -511,7 +663,7 @@ function update() {
 
 
 const viewSpec = {
-  iso:[-.43,.77,1],front:[0,.27,.91],side:[Math.PI/2,.34,.95],top:[0,1.566,1.1],
+  iso:[-.43,.77,1.12],front:[0,.27,.97],side:[1.23,.34,1.02],top:[0,1.566,1.1],
   axis:[Math.PI/2,.13,.92],follow:[-.64,.56,1.28],turner:[.76,.4,1.56],low:[-.25,.10,1.13],dual:[-.48,.7,1],free:[-.43,.77,1]
 };
 function projector(box, m, s, view) {
@@ -607,17 +759,39 @@ function paintRoute(m,s,box,view) {
       label(V(.98,.035,z),'出绳线','#ffe3a7');
     }
   }
+  const liftToFloor=v=>V(v.x,.016,v.z);
   if($('showRoute').checked) {
-    const line=Array.from({length:181},(_,i)=>courtPoint(i*TAU/180,p));
+    const line=Array.from({length:241},(_,i)=>liftToFloor(m.track.at(i*m.track.length/240)));
     path(line,{stroke:'#75eac42a',width:7,close:true});
     path(line,{stroke:'#88ebc3',width:1.65,dash:[5,5],close:true});
-    for(const u of [.47,1.05,2,2.63,3.62,4.25,5.16,5.83]) {
-      const a=courtPoint(u,p);
-      const f=norm(sub(courtPoint(u+.03,p),a));
+    for(const k of [.075,.20,.30,.425,.575,.70,.80,.925]) {
+      const d=k*m.track.length;
+      const a=liftToFloor(m.track.at(d));
+      const f=norm(sub(m.track.at(d+.05),m.track.at(d-.05)));
       const side=V(-f.z,0,f.x);
       const base=add(a,mul(f,-.13));
       path([add(a,mul(f,.15)),add(base,mul(side,.12)),add(base,mul(side,-.12))],{fill:COLORS.mint,close:true});
     }
+  }
+  if($('showRoute').checked) {
+    const center=Math.floor(s.plan.turn/p.count)*m.track.length/2;
+    const gate=s.plan.gate;
+    const lift=(v)=>V(v.x,.019,v.z);
+    const active=Array.from({length:41},(_,i)=>lift(m.track.at(center+lerp(-gate,gate,i/40))));
+    path(active,{stroke:'#ffdd9273',width:5});
+    path(active,{stroke:'#ffe29b',width:1.75,dash:[5,3]});
+    const traveled=clamp(s.current.along-center,-gate,gate);
+    if(traveled>-gate+.035&&s.highlight.turn===s.plan.turn) {
+      const progress=Array.from({length:25},(_,i)=>lift(m.track.at(center+lerp(-gate,traveled,i/24))));
+      path(progress,{stroke:'#ffd376',width:3});
+    }
+    const heading=m.track.at(center-.12);
+    const side=Math.sign(heading.x)||-1;
+    const theta=m.p.angle*Math.PI/180;
+    const arc=Array.from({length:15},(_,i)=>V(side*.5*Math.cos(theta*i/14),.021,-.5*Math.sin(theta*i/14)));
+    path([V(0,.021,0),V(side*.62,.021,0)],{stroke:'#dfcab1',width:1});
+    path(arc,{stroke:'#ffdc95',width:1.6});
+    label(V(side*.84*Math.cos(theta*.64),.033,-.84*Math.sin(theta*.64)),m.p.angle+'°','#ffe8b0','#433a2af0');
   }
   circle(V(0,.022,0),.21,'#f7dd6b34','#ffe28a',1.3);
   circle(V(0,.025,0),.037,'#ffe78c');
@@ -655,6 +829,11 @@ function paintRoute(m,s,box,view) {
     }
     const rim=rings.map(({center,radius})=>Array.from({length:sides},(_,i)=>{
       const theta=i*TAU/sides;
+      if(part.depth) {
+        const x=Math.cos(theta), z=Math.sin(theta);
+        const corner=(Math.abs(x)**8+Math.abs(z)**8)**(-1/8);
+        return add(center,add(mul(part.side,radius*x*corner),mul(part.forward,radius*part.depth*z*corner)));
+      }
       return add(center,add(mul(across,radius*Math.cos(theta)),mul(other,radius*Math.sin(theta))));
     }));
     for(let n=1;n<rim.length;n++) for(let j=0;j<sides;j++) {
@@ -683,7 +862,7 @@ function paintRoute(m,s,box,view) {
     const {point}=person.runner;
     const active=person.i===s.slot;
     circle(V(point.x,.019,point.z),active?.30:.22,'#101a2090',active?'#ffdd76':person.endpoint?'#ffaa829e':undefined,1.3);
-    for(const part of person.parts) tube(part,part.kind==='shirt'?person.color:inks[part.kind],active?9:6);
+    for(const part of person.parts) tube(part,part.kind==='shirt'||part.kind==='sleeve'?person.color:inks[part.kind],part.depth?8:active?9:6);
   }
   drawables.sort((a,b)=>b.depth-a.depth);
   for(const face of drawables) {
