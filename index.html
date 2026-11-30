@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="在三维场地观察 8 字跳大绳的进绳、越绳和出绳，调节参数并对照常见错误。">
+<title>8字跳大绳训练实验室</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1318;--panel:#131d23;--line:#263740;--text:#eef5f3;--muted:#a2b3b6;--mint:#76e2b7;--blue:#83a7f8;--yellow:#f4d572;--orange:#ffa37a;font:14px "Inter","Microsoft YaHei","PingFang SC",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 0,#17292e 0,transparent 46%),var(--bg);color:var(--text)}button,select,input{font:inherit}button,select{color:var(--text);border:1px solid var(--line);border-radius:8px;background:#101a20;padding:7px 10px}button,select,input[type=range],input[type=checkbox]{cursor:pointer}button:hover,select:hover{border-color:var(--mint)}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button.primary{background:var(--mint);color:#0a201a;font-weight:750;border-color:var(--mint)}.top{height:72px;border-bottom:1px solid #25383e;display:flex;justify-content:space-between;align-items:center;padding:0 max(26px,calc((100vw - 1512px)/2));background:#0c151ad9}.brand{display:flex;gap:13px;align-items:center}.mark{background:var(--mint);color:#102921;width:41px;height:41px;display:grid;place-items:center;border-radius:12px;font-size:32px;font-weight:700;line-height:1}.brand h1{font-size:16px;margin:0 0 4px;letter-spacing:.03em}.brand p{font:9px ui-monospace,monospace;letter-spacing:.18em;color:var(--muted);margin:0}.outline span{color:var(--mint);margin-left:5px}main{margin:auto;max-width:1564px;padding:25px 26px 0}.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:23px}.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--mint);margin:0 0 7px}.eyebrow span,.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:7px}.intro h2{margin:0 0 7px;font-size:clamp(26px,3vw,43px);letter-spacing:-.045em;line-height:1.18}.intro p:last-child{color:var(--muted);margin:0;font-size:13px}.scenario,.compare{display:grid;gap:6px}.scenario label,.compare label{font-size:11px;color:var(--muted)}.scenario select{min-width:166px}.workspace{display:grid;grid-template-columns:222px minmax(0,1fr) 240px;gap:14px;align-items:stretch}.panel{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.controls,.analysis{padding:14px}.panel-title,.scenetop,.legend,.playtop{display:flex;align-items:center;justify-content:space-between;gap:8px}.panel-title h3,.playtop h3{margin:0;font-size:14px}.link{background:none;border:0;color:var(--muted);padding:2px;font-size:11px}.link:hover{color:var(--mint)}.tabbar{display:flex;gap:3px;margin:13px 0 12px;padding:3px;background:#0e181d;border-radius:8px}.tabbar button{flex:1;border:0;padding:5px;background:transparent;font-size:12px;color:var(--muted)}.tabbar [aria-pressed=true]{background:#273a40;color:var(--text)}.param{margin:0 0 10px}.param label{display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:12px}.param output{font:11px ui-monospace,monospace;color:var(--mint);white-space:nowrap}.param input,.track input{width:100%;margin:5px 0 0;accent-color:var(--mint);height:12px}.fixed{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}.fixed i{display:inline-block;background:var(--orange);width:7px;height:7px;border-radius:50%;margin-right:5px}.stage{position:relative;display:flex;flex-direction:column}.scenetop{min-height:47px;padding:7px 12px}.scenetop strong{font-size:13px}.viewlabel{color:var(--muted);font:10px ui-monospace,monospace}.view-actions{display:flex;gap:6px}.view-actions select,.view-actions button,.legend button{padding:4px 7px;font-size:12px}.viewport{position:relative;flex:1;min-height:370px;overflow:hidden;background:#0d1a20}.viewport canvas{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:none}.viewport canvas:active{cursor:grabbing}.viewport-note,.overlay,.axis{position:absolute;pointer-events:none;color:#afc4c7;font-size:10px}.viewport-note{top:13px;left:13px;display:flex;gap:6px;flex-wrap:wrap}.viewport-note span,.overlay span,.axis{padding:4px 7px;background:#0c171bdc;border:1px solid #2b464a;border-radius:5px}.viewport-note span:first-child{color:var(--mint)}.overlay{bottom:10px;right:10px;display:flex;gap:5px}.axis{bottom:10px;left:10px}.legend{justify-content:flex-start;min-height:42px;padding:7px 11px;flex-wrap:wrap;column-gap:13px;color:var(--muted);font-size:11px}.legend span:before{content:'';display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--dot)}.mint{--dot:var(--mint)}.blue{--dot:var(--blue)}.yellow{--dot:var(--yellow)}.orange{--dot:var(--orange)}.legend button{margin-left:auto}.layer-box{position:absolute;bottom:43px;right:8px;background:#142329;border:1px solid var(--line);border-radius:8px;padding:10px;z-index:2}.layer-box label{display:block;padding:4px}.tag{color:var(--mint);background:#213932;border-radius:5px;padding:4px 6px;font-size:10px;white-space:nowrap}.tag.warn{color:#ffd29a;background:#493322}.current{margin:13px 0;background:#1a2b2f;border-left:3px solid var(--mint);padding:9px 10px;border-radius:5px}.current span,.metrics span,.feedback span{font-size:11px;color:var(--muted);display:block}.current strong{display:block;color:var(--mint);font-size:17px;margin-top:4px}.current p,.feedback p{font-size:11.5px;line-height:1.6;margin:5px 0 0;color:#d2dddb}.current p{min-height:36px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}.metrics>div{background:#101a20;border:1px solid #24363d;padding:8px 7px;border-radius:7px}.metrics strong{display:block;margin-top:4px;font:600 15px ui-monospace,monospace;color:#edf5f1}.feedback{margin:12px 0;padding:9px 8px;border:1px solid var(--line);border-radius:8px}.compare select,.compare button{width:100%;font-size:11px}.playback{margin-top:14px;padding:13px 15px}.playtop div{font:11px ui-monospace,monospace;color:var(--muted)}.track{position:relative;padding-top:23px;margin:4px 3px 8px}.track #markers{position:absolute;left:7px;right:7px;top:2px;height:20px}.event{position:absolute;white-space:nowrap;transform:translateX(-50%);font-size:10px;padding:1px 4px;color:#dcf6eb;background:#254841;border-color:#436c61}.event.edge-left{transform:none}.event.edge-right{transform:translateX(-100%)}.track input{margin:0}.transport{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.transport button{min-width:33px;padding:5px 9px}.transport .primary{min-width:86px}.rate-label,.loop{display:flex;gap:5px;align-items:center;font-size:11px;color:var(--muted)}.rate-label{margin-left:6px}.rate-label select{padding:3px 5px}.loop{margin-left:auto}input[type=checkbox]{accent-color:var(--mint)}footer{text-align:right;color:#9aadb0;font-size:10px;padding:11px 0}dialog{background:#17262b;color:var(--text);border:1px solid var(--line);border-radius:14px;max-width:min(470px,92vw);padding:20px}dialog::backdrop{background:#070c10cc}dialog li{margin:10px 0;line-height:1.6}dialog h3{margin:0}dialog form{text-align:right}.stage:fullscreen{width:100%;height:100%;border:0;border-radius:0}.stage:fullscreen .viewport{min-height:0}@media(max-width:1130px){.workspace{grid-template-columns:188px minmax(0,1fr) 207px;gap:9px}.controls,.analysis{padding:10px}.viewport{min-height:345px}}@media(max-width:900px){.workspace{grid-template-columns:185px minmax(0,1fr)}.analysis{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.analysis>.panel-title{grid-column:1/-1}.analysis>.current,.analysis>.feedback{margin:0}.analysis>.compare{align-content:start}}@media(max-width:600px){.top{height:57px;padding:0 11px}.brand h1{font-size:14px}.brand p{font-size:8px}.outline{font-size:11px}.mark{width:33px;height:33px;font-size:27px}main{padding:16px 10px 0}.intro{align-items:start;flex-direction:column;margin-bottom:13px}.scenario{display:flex;align-items:center}.workspace{display:flex;flex-direction:column}.stage{order:-1}.viewport{min-height:295px}.controls #params{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.analysis{padding:10px}.transport{gap:5px}.rate-label{margin-left:2px}.loop{margin-left:0}.event{font-size:8px;padding:2px}.overlay{display:none}}[hidden]{display:none!important}
+
+.direction-field{margin:0 0 12px;display:grid;gap:5px;font-size:11px}.direction-field select{width:100%;font-size:10.5px}.stamina{display:grid;gap:5px;margin-top:10px;font-size:11px}.stamina-title{display:flex;justify-content:space-between;color:var(--text)}.stamina-title span,.stamina label{color:var(--muted)}.stamina b,.stamina output{color:var(--mint)}.stamina output{float:right;font:11px ui-monospace,monospace}.stamina progress{width:100%;height:5px;display:block;margin:4px 0;accent-color:var(--mint)}.failure{position:absolute;pointer-events:none;top:46px;left:13px;padding:7px 10px;border:1px solid #ea966e;border-radius:6px;background:#45281ef2;color:#ffe1cf;font-size:12px;font-weight:700}.error-event{color:#ffd1ba;background:#623729;border-color:#995c48}.viewport:has(.failure:not([hidden])){box-shadow:inset 0 0 0 1px #ff9161}.transport #retry{border-color:#916047;color:#ffcbad;font-size:11px}
+
+.track{padding-top:38px}.track #markers{height:37px}.current small{display:block;margin-top:5px;color:#a9d9c5;font-size:10.5px;line-height:1.45}
+
+</style>
+
+</head>
+<body>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">∞</div><div><h1>8字跳大绳训练实验室</h1><p>FIGURE-8 LONG ROPE LAB</p></div></div><button id="help" class="outline">操作说明 <span aria-hidden="true">↗</span></button></header>
+<main>
+<div class="intro"><div><p class="eyebrow"><span></span> 体育教学 · 三维模拟</p><h2>看懂一圈 8 字接力</h2><p>跟着队员观察进绳、单次越绳和离场，找准下一位的衔接时机。</p></div><div class="scenario"><label for="scenario">教学场景</label><select id="scenario"></select></div></div>
+<div class="workspace">
+<aside class="panel controls"><div class="panel-title"><h3>训练参数</h3><button id="defaults" class="link">恢复默认</button></div><div class="tabbar" aria-label="参数分组"><button data-param="basic" aria-pressed="true">基础</button><button data-param="motion" aria-pressed="false">动作</button><button data-param="route" aria-pressed="false">路线</button></div><div id="params"></div><div class="direction-field" id="direction-field"><label for="direction">摇绳方向</label><select id="direction"><option value="1">同向 · 绳底顺着跑动方向</option><option value="-1">反向 · 绳底迎着跑动方向</option></select></div><div class="fixed"><i></i> 固定 2 名摇绳者 · 6 米绳</div></aside>
+<section class="panel stage" aria-label="三维模拟">
+<div class="scenetop"><div><span class="live-dot"></span><strong>训练场地</strong><span class="viewlabel"> / 3D</span></div><div class="view-actions"><select id="camera" aria-label="视角"></select><button id="expand" title="全屏" aria-label="全屏">⛶</button></div></div>
+<div class="viewport" id="viewport"><canvas id="canvas" tabindex="0" aria-label="三维训练场地，可拖动旋转，滚轮缩放"></canvas><div class="viewport-note"><span id="court-label">8 字轮转</span><span id="motion-label"></span></div><div class="failure" id="failure" role="status" hidden></div><div class="axis" id="axis" aria-hidden="true">↑ 场地前方</div><div class="overlay"><span>拖动旋转</span><span>滚轮缩放</span></div></div>
+<div class="legend"><span class="mint">路线</span><span class="blue">等待队员</span><span class="yellow">当前队员</span><span class="orange">摇绳者</span><button id="layers" aria-expanded="false" aria-controls="layer-box">标记 ▾</button></div>
+<div id="layer-box" class="layer-box" hidden><label><input id="showRoute" type="checkbox" checked> 8 字路线</label><label><input id="showZone" type="checkbox" checked> 进出绳区域</label><label><input id="showLabels" type="checkbox" checked> 队员编号</label><label><input id="showTrace" type="checkbox"> 绳索轨迹</label></div>
+</section>
+<aside class="panel analysis"><div class="panel-title"><h3>教学分析</h3><span class="tag" id="status"></span></div><div class="current"><span>当前动作</span><strong id="current-step"></strong><p id="coaching"></p><small id="pace-guide"></small></div><div class="metrics"><div><span>实际绳速</span><strong id="period"></strong></div><div><span>当前跑速</span><strong id="interval"></strong></div><div><span>起跳时差</span><strong id="offset"></strong></div><div><span>绳触地占比</span><strong id="clearance"></strong></div></div><div class="stamina"><div class="stamina-title">体力 <span>摇绳负荷 <b id="load"></b></span></div><label>摇绳者 <output id="turner-value"></output><progress id="turner-energy" max="100" value="100"></progress></label><label>当前队员 <output id="runner-value"></output><progress id="runner-energy" max="100" value="100"></progress></label></div><div class="feedback"><span>场景要点</span><p id="finding"></p></div><div class="compare"><label for="comparison">对照实验</label><select id="comparison"></select><button id="baseline" hidden>查看同一时刻的标准组</button></div></aside>
+</div>
+<section class="panel playback" aria-label="动作时间轴"><div class="playtop"><h3>动作时间轴</h3><div id="clock"></div></div><div class="track"><div id="markers"></div><input type="range" id="timeline" min="0" value="0" step="0.001" aria-label="时间轴"></div><div class="transport"><button id="reset" aria-label="回到开头" title="回到开头">↺</button><button id="prev" aria-label="上一帧" title="上一帧">▏◂</button><button id="play" class="primary" aria-label="播放">▶ 播放</button><button id="next" aria-label="下一帧" title="下一帧">▸▏</button><button id="retry" hidden>重看本次尝试</button><label class="rate-label">播放速度 <select id="rate" aria-label="播放速度"><option>0.1</option><option>0.25</option><option>0.5</option><option selected>1</option><option>1.5</option><option>2</option></select> ×</label><label class="loop"><input type="checkbox" id="loop" checked> 循环演示</label></div></section>
+<footer>教学示意模型 · 触地占比按绳索最低位估算 · 外圈会绕开摇绳站位 · 体力值反映模拟负荷</footer>
+</main>
+<dialog id="guide"><h3>如何使用训练实验室</h3><ol><li>点击播放，观察两名摇绳者与队员如何配合。每次只有一位队员进入越绳区，并在这一轮只跳一次。</li><li>切到俯视看 8 字路线，切到地面低视角看绳索扫过脚下的时机。可拖动、滚动或用方向键调整视角。</li><li>点时间轴上的动作标记定位进绳、起跳、过绳和出绳。用左右单步按钮逐帧检查，或用空格播放与暂停。触绳后绳和队员一起停住，可重看本次尝试。</li><li>从教学场景选择常见错误，或在对照实验中将标准组与实验组切换到同一时刻观察。</li></ol><form method="dialog"><button class="primary">开始观察</button></form></dialog>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const TAU = 2 * Math.PI;
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const mod = (n, d) => ((n % d) + d) % d;
+const lerp = (a, b, t) => a + (b - a) * t;
+const defaults = {count:8,rpm:100,speed:2.9,direction:1,span:4.8,height:170,jump:18,gap:.8,offset:0,phase:0,amplitude:100,width:4.35,depth:2.65,entry:0,pause:0,exit:1};
+const schema = {
+  basic:[['count','跳绳队员',1,20,1,'人'],['rpm','摇绳频率',30,220,1,'rpm'],['speed','冲入目标速度',.5,4.5,.1,'m/s'],['span','摇绳者站距',2,5.8,.05,'m']],
+  motion:[['height','队员身高',120,200,1,'cm'],['jump','跳跃高度',3,35,1,'cm'],['offset','起跳偏移',-250,250,10,'ms'],['phase','摇绳相位差',-90,90,5,'°'],['amplitude','摇绳幅度',50,150,5,'%']],
+  route:[['gap','队列初始间距',.4,2,.1,'m'],['width','路线横向半宽',2.5,6.5,.1,'m'],['depth','路线前后半宽',1.5,4.5,.1,'m']]
+};
+const cases = {
+  standard:['标准轮转',{},'观察绳索扫过脚下后，队员怎样落地并继续向前。'],
+  slow:['慢速入门',{count:4,rpm:55,speed:1.7},'降低摇绳和跑动速度，先辨认进绳与起跳的先后关系。'],
+  entryEarly:['进绳过早',{entry:-.19},'进入窗口提前，留意队员在绳区等待的时间。'],
+  entryLate:['进绳过晚',{entry:.18},'迟到的队员缩短了进绳到起跳之间的准备时间。'],
+  takeoffEarly:['起跳过早',{offset:-180},'绳索到达脚下之前，队员已越过腾空最高点。'],
+  takeoffLate:['起跳过晚',{offset:180},'绳索先到达脚下，观察起跳动作与过绳标记的错位。'],
+  low:['跳跃过低',{jump:3},'脚下余量较小，切换到地面低视角观察。'],
+  high:['跳跃过高',{jump:35},'腾空时间变长，观察落地和接续跑动如何变化。'],
+  stop:['跑跳衔接停顿',{pause:.38},'队员在进场前短暂停步，观察动作连贯性。'],
+  exit:['出绳过慢',{exit:2.5},'离开绳区的时间拉长，下一位需要再等一个或多个绳索周期。'],
+  large:['路线过长',{width:6.5,depth:4.5},'外圈回流距离增加，比较回到准备点所需的时间。'],
+  small:['路线过短',{width:2.5,depth:1.5},'回流和等待的空间变窄，观察外圈的人群分布。'],
+  crowded:['队列拥堵',{count:20,gap:.4,width:2.8,depth:1.6},'队员增多且间距缩短，观察外圈的拥挤程度。'],
+  async:['摇绳不同步',{phase:65,amplitude:75},'绳的两端扫过低位的时刻不同，观察绳索倾斜和越绳余量。'],
+  fast:['高绳速 · 跟不上',{rpm:180},'摇绳越快，队员能用来冲入的时间越短。试着加快冲入速度，比较失误出现的位置。'],
+  reverse:['反向摇绳',{direction:-1},'绳底迎着队员扫来。用侧视角看队员还能否迎着来绳冲入。'],
+  tight:['摇绳者站得过近',{span:2.8},'绳子在地面的拖扫范围加大，观察足部更早遭遇绳索。'],
+  wide:['摇绳者站得过远',{span:5.5},'手端拉得更紧，更费力，且绳中段可能扫不到地面。'],
+  endurance:['高节奏耐力',{count:3,rpm:122,speed:4.1,span:4.8},'从满体力开始连续轮转，观察摇绳频率和冲入速度如何随体力减弱。']
+};
+const comparisons = {
+  none:['选择对照主题',null], timing:['起跳时机','takeoffLate'], jump:['跳跃高度','low'],
+  rhythm:['跑跳衔接','stop'], exit:['出绳速度','exit'], sync:['摇绳同步与幅度','async'],
+  route:['路线大小','large'], count:['人数与拥堵','crowded'], rope:['绳速与节奏','fast'], handoff:['进绳与衔接','entryLate'], direction:['摇绳方向','reverse'], spacing:['摇绳者站距','tight'], endurance:['高节奏下的体力','endurance']
+};
+const views = {iso:'整体斜视',front:'正面',side:'侧面',top:'俯视',axis:'沿绳轴',follow:'跳绳者跟随',turner:'摇绳者特写',low:'地面低视角',runnerPOV:'跳绳者第一视角',turnerPOV:'摇绳者第一视角',dual:'双视角',free:'自由视角'};
+const steps = {
+  ready:['准备进场','观察绳索转动，在进绳线外对准节奏。'],
+  enter:['加速冲入','绳索离开低位后，队员前倾加速，奔向越绳点。'],
+  lift:['起跳腾空','注意绳索与脚尖的相对位置。'],
+  cross:['过绳落地','绳过脚下后向前落地，保持跑动。'],
+  leave:['出绳交接','落地继续向前跑，完全离开绳区再交接。'],
+  hit:['触绳失误','绳和队员停在首次接触的位置。可用时间轴回看。'],
+  blocked:['未赶上进绳窗口','绳已回到低位，队员还没到越绳点，本次尝试停止。']
+};
+const state = {p:{...defaults}, scenario:'standard', compare:'none', baseline:false, group:'basic', camera:'iso', yaw:-.43, pitch:.77, zoom:1, time:0, playing:false, rate:1, model:null};
+const canvas = $('canvas');
+const ctx = canvas.getContext('2d');
+const COLORS = {mint:'#77e2b7',blue:'#87a9ff',yellow:'#ffdb77',orange:'#ffae87'};
+let size = {w:1,h:1,dpr:1};
+let eventKey = '';
+let drag = null;
+const option = (v, label) => new Option(label, v);
+for (const [key, [label]] of Object.entries(cases)) $('scenario').add(option(key, label));
+for (const [key, [label]] of Object.entries(comparisons)) $('comparison').add(option(key, label));
+for (const [key, label] of Object.entries(views)) $('camera').add(option(key, label));
+function V(x,y,z) { return {x,y,z}; }
+function add(a,b) { return V(a.x+b.x,a.y+b.y,a.z+b.z); }
+function sub(a,b) { return V(a.x-b.x,a.y-b.y,a.z-b.z); }
+function mul(a,s) { return V(a.x*s,a.y*s,a.z*s); }
+function dot(a,b) { return a.x*b.x+a.y*b.y+a.z*b.z; }
+function cross(a,b) { return V(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x); }
+function norm(a) { return mul(a,1/(Math.hypot(a.x,a.y,a.z)||1)); }
+function courtPoint(u,p) {
+  const a=Math.sin(u);
+  const requested=p.width*a*(.23+.77*a*a);
+  const bypass=Math.max(0,p.span/2+1.1-p.width)*a**7;
+  return V(requested+bypass,0,p.depth*Math.sin(2*u));
+}
+function buildTrack(p) {
+  const samples = [0];
+  let prev = courtPoint(0,p);
+  for (let i=1;i<=360;i++) {
+    const now = courtPoint(i*TAU/360,p);
+    samples.push(samples[i-1]+Math.hypot(now.x-prev.x,now.z-prev.z));
+    prev=now;
+  }
+  const length = samples.at(-1);
+  function at(s) {
+    const d = mod(s,length);
+    let lo=0,hi=360;
+    while (hi-lo>1) {
+      const mid=(lo+hi)>>1;
+      if(samples[mid]>d) hi=mid; else lo=mid;
+    }
+    return courtPoint((lo+(d-samples[lo])/(samples[hi]-samples[lo]))*TAU/360,p);
+  }
+  return {length,at};
+}
+function ropeRadius(length,span) {
+  function arc(r) {
+    let result=0, last=0;
+    for(let i=1;i<=48;i++) {
+      const next=r*Math.sin(Math.PI*i/48);
+      result+=Math.hypot(span/48,next-last);
+      last=next;
+    }
+    return result;
+  }
+  let low=0, high=length/2;
+  for(let i=0;i<28;i++){
+    const mid=(low+high)/2;
+    if(arc(mid)>length) high=mid; else low=mid;
+  }
+  return (low+high)/2;
+}
+const ROPE_LENGTH=6;
+const ROPE_THICKNESS=.018;
+const SWING_STEPS=48;
+const SOLVER_STEP=1/360;
+const PARTS={shoe:'脚部',shin:'小腿',thigh:'大腿',hips:'髋部',shirt:'躯干',head:'头部',upperArm:'上臂',forearm:'前臂',hand:'手部'};
+
+function modelFor(p) {
+  const period=60/p.rpm;
+  const track=buildTrack(p);
+  const ropeR=ropeRadius(ROPE_LENGTH,p.span);
+  const cycles=Math.max(3,Math.ceil(Math.max(1.55,1.45/p.speed+p.gap/p.speed)/period));
+  const drive=Math.max(0,p.rpm-75);
+  const tension=Math.max(0,(p.span-3.5)/2);
+  const drain=(.10+drive*.014)*(1+tension*1.65)*p.amplitude/100;
+  const volume=(.45+drive*.018)*(0.5+p.speed/3);
+  const m={p,period,track,ropeR,cycles,drain,volume,slots:[],resolved:new Map()};
+  const count=Math.max(p.count*3,Math.min(64,Math.ceil(75/(cycles*period))));
+  let start=0;
+  for(let i=0;i<count;i++) {
+    const turnerEnergy=Math.max(8,100-start*drain);
+    const rhythm=period/(.63+.37*turnerEnergy/100);
+    const effort=(start*volume+Math.floor(i/p.count)*1.9)/(1+(p.count-1)*.21);
+    const runnerEnergy=Math.max(9,100-effort);
+    const speed=p.speed*(.43+.57*runnerEnergy/100);
+      const launch=Math.max(.018,rhythm*.19+p.entry);
+    const gate=1.12;
+    const apex=rhythm+p.offset/1000+.045;
+    const lift=Math.sqrt(2*p.jump/100/9.81);
+    m.slots.push({i,start,end:start+cycles*rhythm,rhythm,turnerEnergy,runnerEnergy,speed,launch,gate,apex,lift});
+    start+=cycles*rhythm;
+  }
+  m.duration=start;
+  const bottom=Array.from({length:SWING_STEPS+1},(_,i)=>ropeAt(i/SWING_STEPS,m.slots[0].rhythm,m,m.slots[0]));
+  m.contact=bottom.filter(v=>v.y<=ROPE_THICKNESS+.012).length/bottom.length;
+  return m;
+}
+function slotAt(t,m) {
+  let first=0,last=m.slots.length-1;
+  while(first<last) {
+    const mid=Math.floor((first+last+1)/2);
+    if(m.slots[mid].start<=t) first=mid; else last=mid-1;
+  }
+  return m.slots[first];
+}
+function ropeAt(u,t,m,plan=slotAt(t,m)) {
+  const {p,ropeR}=m;
+  const spin=TAU*(t-plan.start)/plan.rhythm+p.phase*Math.PI/180*(u-.5);
+  const bow=ropeR*Math.sin(Math.PI*u);
+  const wrist=.105*p.amplitude/100;
+  const anchor=1.12-wrist*Math.cos(spin);
+  const y=Math.max(ROPE_THICKNESS+.004,anchor-bow*Math.cos(spin));
+  return V((u-.5)*p.span,y,p.direction*(wrist+bow)*Math.sin(spin));
+}
+function runDistance(t,plan,m) {
+  const elapsed=Math.max(0,t-plan.start-plan.launch-m.p.pause);
+  const ramp=.105;
+  return plan.speed*(elapsed-ramp*(1-Math.exp(-elapsed/ramp)));
+}
+function entryDistance(t,plan,m) {
+  const advance=runDistance(t,plan,m)-plan.gate;
+  return advance>0?advance/m.p.exit:advance;
+}
+function airAt(t,plan,m) {
+  const apex=plan.start+plan.apex;
+  if(Math.abs(t-apex)>=plan.lift) return 0;
+  const position=entryDistance(apex-plan.lift,plan,m);
+  if(position<-.85||position>.66) return 0;
+  return Math.max(0,m.p.jump/100-4.905*(t-apex)**2);
+}
+function runnerAt(t,id,m,plan=slotAt(t,m)) {
+  const {p,track}=m;
+  const half=track.length/2;
+  const round=Math.floor((plan.i-id)/p.count);
+  const before=m.slots[round*p.count+id];
+  const after=m.slots[(round+1)*p.count+id];
+  const isActive=plan.i%p.count===id;
+  let along,air=0,pace=0,charging=false;
+  const clear=Math.min(3.05,half*.33);
+  if(isActive) {
+    const elapsed=t-plan.start-plan.launch-p.pause;
+    const distance=entryDistance(t,plan,m);
+    const raw=clamp(distance,-plan.gate,clear);
+    along=round*half+raw;
+    air=airAt(t,plan,m);
+    pace=elapsed>0&&raw<clear?plan.speed*(1-Math.exp(-elapsed/.105))/(raw>0?p.exit:1):0;
+    charging=elapsed>=0&&raw<.02&&air===0;
+  } else {
+    const from=before?.end??-m.period*m.cycles*(p.count-id);
+    const to=after?.start??(m.duration+(id+1)*m.period*m.cycles);
+    const progress=clamp((t-from)/(to-from),0,1);
+    const gapWeight=clamp((p.gap-.8)*.16,-.07,.2);
+    const nextGate=after?.gate??1.12;
+    const finalApproach=clamp(1-(to-t)/.30,0,1);
+    const waiting=Math.min(2.55,half*.34);
+    along=round*half+lerp(clear,half-waiting,progress+gapWeight*Math.sin(Math.PI*progress))+Math.max(0,waiting-nextGate)*finalApproach**2;
+    pace=clamp((half-nextGate-clear)/(to-from),0,p.speed);
+  }
+  const point=track.at(along);
+  const forward=norm(sub(track.at(along+.035),point));
+  return {point,forward,air,along,pace,charging};
+}
+function personRig(runner,height,endpoint) {
+  const {point,forward,air,along,pace,charging}=runner;
+  const side=V(forward.z,0,-forward.x);
+  const speed=Math.min(1,pace/2.6);
+  const lean=charging?.23*speed:.075*speed;
+  const stride=Math.sin(along*TAU/1.22)*speed*(air>0?.23:1);
+  const hips=add(point,V(0,air+height*.51-(air>0?.043:0),0));
+  const chest=add(add(point,V(0,air+height*.765-(air>0?.045:0),0)),mul(forward,lean));
+  const neck=add(chest,V(0,height*.071,0));
+  const head=add(neck,V(0,height*.076,0));
+  const parts=[];
+  const part=(kind,a,b,r,tip=r)=>parts.push({kind,a,b,r,tip});
+  part('hips',add(hips,V(0,-.06,0)),add(hips,V(0,.075,0)),.119,.127);
+  part('shirt',hips,chest,.146,.197);
+  part('head',add(head,V(0,-.03,0)),add(head,V(0,.055,0)),.095,.103);
+  for(const sign of [-1,1]) {
+    const hip=add(hips,mul(side,sign*.091));
+    const swing=stride*sign;
+    const up=air>0?.005:Math.max(0,-swing)*.118;
+    const shoe=add(add(point,mul(side,sign*.106)),add(V(0,air+.069+up,0),mul(forward,swing*.31+(air>0?.01:0))));
+    const knee=add(add(hip,V(0,-height*.224,0)),mul(forward,swing*.22+(air>0?.115:.043)));
+    part('thigh',hip,knee,.074,.061);
+    part('shin',knee,add(shoe,V(0,.04,0)),.058,.045);
+    part('shoe',add(shoe,mul(forward,-.047)),add(shoe,mul(forward,.091)),.056,.053);
+    const shoulder=add(chest,mul(side,sign*.151));
+    const elbow=add(add(shoulder,V(0,-.218,0)),mul(forward,endpoint?.035:-swing*.24-.065));
+    const grip=Boolean(endpoint&&sign===1);
+    const hand=grip?endpoint:add(add(elbow,V(0,charging?-.018:-.109,0)),mul(forward,charging?.236:.14));
+    part('upperArm',shoulder,elbow,.067,.048);
+    part('forearm',elbow,hand,.046,.033);
+    part('hand',hand,add(hand,V(0,-.027,0)),.038,.034);
+    if(grip) parts.at(-1).grip=true;
+  }
+  return {parts,head};
+}
+function segmentNearest(p,q,a,b) {
+  const u=sub(q,p),v=sub(b,a),w=sub(p,a);
+  const A=dot(u,u),B=dot(u,v),C=dot(v,v),D=dot(u,w),E=dot(v,w);
+  const det=A*C-B*B;
+  let s=det>1e-9?clamp((B*E-C*D)/det,0,1):0;
+  const t=clamp((B*s+E)/Math.max(C,1e-9),0,1);
+  s=clamp((B*t-D)/Math.max(A,1e-9),0,1);
+  const rope=add(p,mul(u,s)),body=add(a,mul(v,t));
+  const delta=sub(rope,body);
+  return {d:dot(delta,delta),rope,t};
+}
+function poseAt(t,m,plan=slotAt(t,m),nearOnly=false) {
+  const slot=plan.i%m.p.count;
+  const rope=Array.from({length:SWING_STEPS+1},(_,i)=>ropeAt(i/SWING_STEPS,t,m,plan));
+  const people=Array.from({length:m.p.count},(_,i)=>{
+    const runner=runnerAt(t,i,m,plan);
+    const near=Math.abs(runner.point.x)<m.p.span/2+.55&&Math.abs(runner.point.z)<m.ropeR+.72;
+    const rig=!nearOnly||near?personRig(runner,m.p.height/100):{parts:[]};
+    return {i,runner,...rig,color:i===slot?COLORS.yellow:COLORS.blue};
+  });
+  for(const sign of [-1,1]) {
+    const endpoint=rope[sign<0?0:SWING_STEPS];
+    const point=V(endpoint.x+sign*.47,0,0);
+    const runner={point,forward:V(-sign,0,0),air:0,pace:0,along:0};
+    people.push({i:sign<0?'A':'B',runner,endpoint,...personRig(runner,1.69,endpoint),color:COLORS.orange});
+  }
+  return {plan,slot,rope,people,current:people[slot].runner};
+}
+function collisionAt(t,m,plan) {
+  const pose=poseAt(t,m,plan,true);
+  for(const person of pose.people) {
+    const {point}=person.runner;
+    if(Math.abs(point.x)>m.p.span/2+.55||Math.abs(point.z)>m.ropeR+.72) continue;
+    for(const part of person.parts) {
+      const xmin=Math.min(part.a.x,part.b.x)-Math.max(part.r,part.tip)-ROPE_THICKNESS-.013;
+      const xmax=Math.max(part.a.x,part.b.x)+Math.max(part.r,part.tip)+ROPE_THICKNESS+.013;
+      const first=Math.max(1,Math.floor((xmin/m.p.span+.5)*SWING_STEPS));
+      const last=Math.min(SWING_STEPS,Math.ceil((xmax/m.p.span+.5)*SWING_STEPS)+1);
+      for(let i=first;i<=last;i++) {
+        // The final centimetres of the handles belong in the turners' grip.
+        if(person.endpoint&&(part.kind==='hand'||part.kind==='forearm')&&
+          (person.i==='A'?i<=3:i>SWING_STEPS-3)) continue;
+        const a=pose.rope[i-1],b=pose.rope[i];
+        const r=Math.max(part.r,part.tip)+ROPE_THICKNESS+.006;
+        if(Math.max(a.x,b.x)+r<Math.min(part.a.x,part.b.x)||Math.min(a.x,b.x)-r>Math.max(part.a.x,part.b.x)||
+          Math.max(a.y,b.y)+r<Math.min(part.a.y,part.b.y)||Math.min(a.y,b.y)-r>Math.max(part.a.y,part.b.y)||
+          Math.max(a.z,b.z)+r<Math.min(part.a.z,part.b.z)||Math.min(a.z,b.z)-r>Math.max(part.a.z,part.b.z)) continue;
+        const hit=segmentNearest(a,b,part.a,part.b);
+        if(hit.d<=(lerp(part.r,part.tip,hit.t)+ROPE_THICKNESS+.006)**2) return {point:hit.rope,part:part.kind,id:person.i};
+      }
+    }
+  }
+  return null;
+}
+function resultFor(plan,m) {
+  if(m.resolved.has(plan.i)) return m.resolved.get(plan.i);
+  let result=null;
+  let last=plan.start;
+  const crossing=plan.start+plan.rhythm;
+  const missed=entryDistance(crossing,plan,m)<-.13;
+  const end=missed?crossing:plan.end;
+  for(let t=plan.start;t<=end;t+=SOLVER_STEP) {
+    const hit=collisionAt(t,m,plan);
+    if(hit) {
+      let low=last,high=t;
+      for(let n=0;n<10;n++) {
+        const mid=(low+high)/2;
+        if(collisionAt(mid,m,plan)) high=mid; else low=mid;
+      }
+      result={...hit,time:Math.max(plan.start,low),blocked:false};
+      break;
+    }
+    last=t;
+  }
+  if(!result&&missed) {
+    const stop=crossing;
+    result={time:stop,blocked:true,id:plan.i%m.p.count,point:runnerAt(stop,plan.i%m.p.count,m,plan).point};
+  }
+  m.resolved.set(plan.i,result);
+  return result;
+}
+function snapshot(t,m) {
+  const plan=slotAt(t,m);
+  let result=resultFor(plan,m);
+  if(!result||t<result.time) {
+    const overlap=collisionAt(t,m,plan);
+    if(overlap) {
+      let low=Math.max(plan.start,t-2*SOLVER_STEP),high=t;
+      while(low>plan.start&&collisionAt(low,m,plan)) low=Math.max(plan.start,low-2*SOLVER_STEP);
+      for(let i=0;i<10;i++) {
+        const mid=(low+high)/2;
+        if(collisionAt(mid,m,plan)) high=mid; else low=mid;
+      }
+      result={...overlap,time:low,blocked:false};
+      m.resolved.set(plan.i,result);
+    }
+  }
+  const hit=result&&t>=result.time-1e-7?result:null;
+  const simTime=hit?hit.time:t;
+  const s=poseAt(simTime,m,plan);
+  const rel=simTime-plan.start;
+  let step='ready';
+  if(hit) step=hit.blocked?'blocked':'hit';
+  else if(rel>=plan.apex+plan.lift&&entryDistance(simTime,plan,m)>.8) step='leave';
+  else if(s.current.air>0) step='lift';
+  else if(rel>plan.apex) step='cross';
+  else if(s.current.charging) step='enter';
+  return {...s,step,hit,time:simTime};
+}
+
+
+function renderParams() {
+  $('params').replaceChildren();
+  $('direction-field').hidden=state.group!=='basic';
+  $('direction').value=state.p.direction;
+  for (const [key,label,min,max,step,unit] of schema[state.group]) {
+    const item=document.createElement('div');
+    item.className='param';
+    const caption=document.createElement('label');
+    caption.htmlFor='param-'+key;
+    caption.append(label);
+    const output=document.createElement('output');
+    caption.append(output);
+    const input=document.createElement('input');
+    Object.assign(input,{type:'range',min,max,step,value:state.p[key],id:caption.htmlFor});
+    function update() {
+      output.value=input.value+' '+unit;
+      input.setAttribute('aria-valuetext',output.value);
+    }
+    update();
+    input.addEventListener('input',()=>{
+      if(state.baseline) {state.baseline=false; updateComparison();}
+      state.p[key]=Number(input.value); update(); recalculate();
+    });
+    item.append(caption,input);
+    $('params').append(item);
+  }
+}
+function recalculate() {
+  playback(false);
+  state.model=modelFor(state.baseline?defaults:state.p);
+  state.time=clamp(state.time,0,state.model.duration);
+  $('timeline').max=state.model.duration;
+  eventKey='';
+  update();
+}
+function setCase(key) {
+  state.scenario=key;
+  state.p={...defaults,...cases[key][1]};
+  state.baseline=false;
+  state.time=0;
+  $('scenario').value=key;
+  renderParams();
+  updateComparison();
+  recalculate();
+}
+function updateComparison() {
+  $('baseline').hidden=state.compare==='none';
+  $('baseline').textContent=state.baseline?'返回实验组的同一时刻':'查看同一时刻的标准组';
+}
+function showEvents(m,s) {
+  const plan=s.plan;
+  const key=plan.i+'-'+plan.rhythm;
+  if(eventKey===key) return;
+  eventKey=key;
+  const marks=$('markers');
+  marks.replaceChildren();
+  const failure=resultFor(plan,m);
+  const events=[['冲入',plan.launch+m.p.pause],['起跳',plan.apex-plan.lift],['绳过低位',plan.rhythm],['落地',plan.apex+plan.lift],['出绳',plan.launch+m.p.pause+.105+(plan.gate+.8*m.p.exit)/plan.speed]];
+  if(failure) events.push([failure.blocked?'错过':'触绳',failure.time-plan.start]);
+  const rowEnd=[-.3,-.3];
+  for(const [label,rel] of events.sort((a,b)=>a[1]-b[1])) {
+    const node=document.createElement('button');
+    const failed=label==='触绳'||label==='错过';
+    if(failure&&!failed&&rel>failure.time-plan.start+.001) continue;
+    node.type='button';
+    node.className=failed?'event error-event':'event';
+    const local=clamp(rel/(plan.end-plan.start),0,1);
+    if(local<.07) node.classList.add('edge-left');
+    if(local>.93) node.classList.add('edge-right');
+    const row=local-rowEnd[0]>.073?0:1;
+    rowEnd[row]=local;
+    node.style.top=row*18+'px';
+    node.style.left=local*100+'%';
+    node.textContent=label;
+    node.title=label+' '+(plan.start+rel).toFixed(2)+' 秒';
+    node.addEventListener('click',()=>seek(plan.start+rel));
+    marks.append(node);
+  }
+}
+function update() {
+  const m=state.model;
+  if(!m) return;
+  const s=snapshot(state.time,m);
+  const {plan,hit}=s;
+  if(hit&&state.playing) {state.time=hit.time;playback(false);}
+  const step=steps[s.step];
+  const ropeLoad=m.drain>1.25?'高':m.drain>.65?'中':'低';
+  $('status').textContent=hit?(hit.blocked?'进绳失败':'触绳停绳'):'第 '+(plan.i+1)+' 次尝试';
+  $('status').classList.toggle('warn',Boolean(hit));
+  $('current-step').textContent=step[0];
+  $('coaching').textContent=step[1];
+  $('period').textContent=(60/plan.rhythm).toFixed(0)+' rpm';
+  $('interval').textContent=s.current.pace.toFixed(1)+' m/s';
+  $('offset').textContent=(m.p.offset>0?'+':'')+m.p.offset+' ms';
+  $('clearance').textContent=Math.round(m.contact*100)+'%';
+  const window=Math.max(.001,plan.rhythm-plan.launch-m.p.pause);
+  const approach=window-.105*(1-Math.exp(-window/.105));
+  const required=plan.gate/approach;
+  $('pace-guide').textContent='本次低位前到达越绳点约需 '+(required<12?required.toFixed(1)+' m/s':'更早起跑')+'。';
+  $('load').textContent=ropeLoad;
+  $('turner-energy').value=plan.turnerEnergy;
+  $('runner-energy').value=plan.runnerEnergy;
+  $('turner-value').textContent=Math.round(plan.turnerEnergy)+'%';
+  $('runner-value').textContent=Math.round(plan.runnerEnergy)+'%';
+  $('finding').textContent=hit&&!hit.blocked?'首先碰到'+(typeof hit.id==='number'?' '+(hit.id+1)+' 号队员':'摇绳者 '+hit.id)+'的'+PARTS[hit.part]+'。画面停在接触边界。':
+    state.baseline?'标准组 · 同一时刻。对照冲入、脚下余量与体力。':cases[state.scenario][2];
+  $('motion-label').textContent='第 '+(s.slot+1)+' 位 · '+step[0];
+  $('court-label').textContent=m.p.direction===1?'同向扫绳':'反向扫绳';
+  $('failure').hidden=!hit;
+  $('failure').textContent=hit?(hit.blocked?'进绳失败 · 未赶上窗口':'触绳失误 · 模拟已停住'):'';
+  $('retry').hidden=!hit;
+  $('play').disabled=Boolean(hit&&hit.time<=plan.start+1e-6);
+  $('play').title=$('play').disabled?'当前设置在起始位置已触绳，请调整参数。':'';
+  $('clock').textContent=s.time.toFixed(2)+' / '+m.duration.toFixed(2)+' s';
+  $('timeline').value=s.time;
+  showEvents(m,s);
+  render(m,s);
+}
+
+
+
+const viewSpec = {
+  iso:[-.43,.77,1],front:[0,.27,.91],side:[Math.PI/2,.34,.95],top:[0,1.566,1.1],
+  axis:[Math.PI/2,.13,.92],follow:[-.64,.56,1.28],turner:[.76,.4,1.56],low:[-.25,.10,1.13],dual:[-.48,.7,1],free:[-.43,.77,1]
+};
+function projector(box, m, s, view) {
+  const [yaw,pitch,zoom]=viewSpec[view]||viewSpec.iso;
+  const a=view==='free'?state.yaw:yaw;
+  const b=view==='free'?state.pitch:pitch;
+  const scale=zoom*state.zoom;
+  const wide=Math.max(1,m.p.width/4.35,m.p.depth/2.65,m.p.span/7.6);
+  const target=view==='follow'?add(s.current.point,V(0,.74,0)):
+    view==='turner'?V(-m.p.span/2,.75,0):V(0,.03,0);
+  const radial=V(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b));
+  let eye=add(target,mul(radial,17*wide/scale));
+  let look=target;
+  if(view==='runnerPOV') {
+    eye=add(s.current.point,V(0,m.p.height*.0091+s.current.air,0));
+    look=add(eye,add(mul(s.current.forward,3),V(0,-.34,0)));
+  } else if(view==='turnerPOV') {
+    eye=V(-m.p.span/2-.42,1.55,-.12);
+    look=V(.6,.85,.25);
+  }
+  const forward=norm(sub(look,eye));
+  const side=norm(cross(forward,V(0,1,0)));
+  const up=cross(side,forward);
+  const focal=Math.min(box.w*.99,box.h*1.43);
+  function project(point) {
+    const delta=sub(point,eye);
+    const z=dot(delta,forward);
+    if(z<.065) return null;
+    const factor=focal/z;
+    return {x:box.x+box.w*.5+dot(delta,side)*factor,y:box.y+box.h*.53-dot(delta,up)*factor,z,factor};
+  }
+  return {project,eye};
+}
+function paintRoute(m,s,box,view) {
+  const {project,eye}=projector(box,m,s,view);
+  const {p}=m;
+  function path(points,{fill,stroke,width=1,dash=[],close=false}={}) {
+    ctx.beginPath();
+    let open=false, valid=0;
+    for(const point of points) {
+      const q=project(point);
+      if(!q) {open=false;continue;}
+      if(open) ctx.lineTo(q.x,q.y); else ctx.moveTo(q.x,q.y);
+      open=true;
+      valid++;
+    }
+    if(close&&valid===points.length) ctx.closePath();
+    if(fill&&valid===points.length) {ctx.fillStyle=fill;ctx.fill();}
+    if(stroke) {
+      ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+    }
+  }
+  function rect(x,z,w,d,y=.006) {
+    return [V(x-w,y,z-d),V(x+w,y,z-d),V(x+w,y,z+d),V(x-w,y,z+d)];
+  }
+  function circle(point,r,fill,stroke,width=1) {
+    const ring=Array.from({length:37},(_,i)=>add(point,V(Math.cos(i*TAU/36)*r,0,Math.sin(i*TAU/36)*r)));
+    path(ring,{fill,stroke,width,close:true});
+  }
+  function label(point,txt,ink,bg='#111f26e8',align='center') {
+    const q=project(point);
+    if(!q || q.x<box.x+9 || q.x>box.x+box.w-9 || q.y<box.y+6 || q.y>box.y+box.h-7) return;
+    ctx.font='600 10px "Microsoft YaHei",sans-serif';
+    const w=ctx.measureText(txt).width+11;
+    const x=align==='left'?q.x:q.x-w/2;
+    ctx.beginPath();ctx.roundRect(x,q.y-8,w,16,4);
+    ctx.fillStyle=bg;ctx.fill();
+    ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(txt,x+w/2,q.y+.5);
+  }
+  ctx.save();
+  ctx.beginPath();ctx.rect(box.x,box.y,box.w,box.h);ctx.clip();
+  const bg=ctx.createLinearGradient(0,box.y,0,box.y+box.h);
+  bg.addColorStop(0,'#0d1b24');bg.addColorStop(1,'#19343b');
+  ctx.fillStyle=bg;ctx.fillRect(box.x,box.y,box.w,box.h);
+  const fieldX=Math.ceil(Math.max(p.width+1.1,p.span/2+1.2,5.7));
+  const fieldZ=Math.ceil(Math.max(p.depth+1.05,3.8));
+  path(rect(0,0,fieldX+.14,fieldZ+.14,-.11),{fill:'#0b171d',stroke:'#315153',close:true});
+  path(rect(0,0,fieldX,fieldZ,0),{fill:'#1b373d',stroke:'#55797c',close:true});
+  for(let i=-fieldX;i<=fieldX;i++) path([V(i,.001,-fieldZ),V(i,.001,fieldZ)],{stroke:'#719b9a26'});
+  for(let i=-fieldZ;i<=fieldZ;i++) path([V(-fieldX,.001,i),V(fieldX,.001,i)],{stroke:'#719b9a26'});
+  path(rect(0,0,fieldX-.32,fieldZ-.32),{stroke:'#a0bfba52',close:true});
+  for(const x of [-fieldX+.32,fieldX-.32]) {
+    for(const z of [-fieldZ+.32,fieldZ-.32]) circle(V(x,.012,z),.067,'#8babaa');
+  }
+  if($('showZone').checked) {
+    const z=.63;
+    path(rect(0,0,.65,z,.008),{fill:'#eccb5544',stroke:'#e7c566b0',dash:[4,3],close:true});
+    path([V(-.8,.009,-z),V(.8,.009,-z)],{stroke:'#f0ce7b',width:1.4,dash:[4,3]});
+    path([V(-.8,.009,z),V(.8,.009,z)],{stroke:'#f0ce7b',width:1.4,dash:[4,3]});
+    if(view!=='runnerPOV'&&view!=='turnerPOV') {
+      label(V(-.97,.035,-z),'进绳线','#d2ecd8');
+      label(V(.98,.035,z),'出绳线','#ffe3a7');
+    }
+  }
+  if($('showRoute').checked) {
+    const line=Array.from({length:181},(_,i)=>courtPoint(i*TAU/180,p));
+    path(line,{stroke:'#75eac42a',width:7,close:true});
+    path(line,{stroke:'#88ebc3',width:1.65,dash:[5,5],close:true});
+    for(const u of [.47,1.05,2,2.63,3.62,4.25,5.16,5.83]) {
+      const a=courtPoint(u,p);
+      const f=norm(sub(courtPoint(u+.03,p),a));
+      const side=V(-f.z,0,f.x);
+      const base=add(a,mul(f,-.13));
+      path([add(a,mul(f,.15)),add(base,mul(side,.12)),add(base,mul(side,-.12))],{fill:COLORS.mint,close:true});
+    }
+  }
+  circle(V(0,.022,0),.21,'#f7dd6b34','#ffe28a',1.3);
+  circle(V(0,.025,0),.037,'#ffe78c');
+  if($('showZone').checked) {
+    const d=p.direction;
+    path([V(.91,.015,-.42*d),V(.91,.015,.45*d)],{stroke:'#ffd48b',width:2});
+    path([V(.91,.015,.54*d),V(.79,.015,.24*d),V(1.03,.015,.24*d)],{fill:'#ffd48b',close:true});
+    label(V(1.1,.034,.24*d),'绳底扫向','#ffe0a0','#253335e8','left');
+  }
+  if($('showTrace').checked) {
+    const trace=Array.from({length:73},(_,i)=>ropeAt(.5,s.plan.start+i*s.plan.rhythm/72,m,s.plan));
+    path(trace,{stroke:'#dfdcff86',dash:[4,4],width:1.4,close:true});
+  }
+  const drawables=[];
+  const inks={hips:'#3e5470',thigh:'#536f8e',shin:'#536f8e',shoe:'#e3eade',head:'#dbad82',upperArm:'#d7a681',forearm:'#d7a681',hand:'#e5bc91'};
+  const light=norm(V(-.42,.82,.56));
+  function surface(points,color) {
+    const image=points.map(project);
+    if(image.some(q=>!q)) return;
+    if(image.every(q=>q.x<box.x||q.x>box.x+box.w||q.y<box.y||q.y>box.y+box.h) &&
+      (image.every(q=>q.x<box.x)||image.every(q=>q.x>box.x+box.w)||image.every(q=>q.y<box.y)||image.every(q=>q.y>box.y+box.h))) return;
+    const normal=norm(cross(sub(points[1],points[0]),sub(points[2],points[0])));
+    const shade=.62+.38*Math.max(0,dot(normal,light));
+    drawables.push({image,depth:image.reduce((sum,q)=>sum+q.z,0)/image.length,color,shade});
+  }
+  function tube(part,color,sides=7,caps=true) {
+    const {a,b,r,tip}=part;
+    const dir=norm(sub(b,a));
+    const across=norm(cross(dir,Math.abs(dir.y)>.85?V(1,0,0):V(0,1,0)));
+    const other=cross(dir,across);
+    const rings=[{center:a,radius:r},{center:b,radius:tip}];
+    if(caps) {
+      rings.unshift({center:add(a,mul(dir,-r*.70)),radius:r*.70});
+      rings.push({center:add(b,mul(dir,tip*.70)),radius:tip*.70});
+    }
+    const rim=rings.map(({center,radius})=>Array.from({length:sides},(_,i)=>{
+      const theta=i*TAU/sides;
+      return add(center,add(mul(across,radius*Math.cos(theta)),mul(other,radius*Math.sin(theta))));
+    }));
+    for(let n=1;n<rim.length;n++) for(let j=0;j<sides;j++) {
+      const k=(j+1)%sides;
+      surface([rim[n-1][j],rim[n-1][k],rim[n][k],rim[n][j]],color);
+    }
+    if(caps) {
+      surface([...rim[0]].reverse(),color);
+      surface(rim.at(-1),color);
+    }
+  }
+  // A continuous shared rope mesh places it behind or in front of solid body surfaces.
+  const ropeColor=s.hit&&!s.hit.blocked?'#ffae91':'#f7e8ca';
+  const ropeRings=s.rope.map((point,i)=>{
+    const axis=norm(sub(s.rope[Math.min(i+1,SWING_STEPS)],s.rope[Math.max(0,i-1)]));
+    const across=norm(cross(axis,V(0,1,0)));
+    const up=cross(across,axis);
+    return Array.from({length:6},(_,j)=>add(point,add(mul(across,ROPE_THICKNESS*Math.cos(j*TAU/6)),mul(up,ROPE_THICKNESS*Math.sin(j*TAU/6)))));
+  });
+  for(let i=1;i<ropeRings.length;i++) for(let j=0;j<6;j++){
+    const k=(j+1)%6;
+    surface([ropeRings[i-1][j],ropeRings[i-1][k],ropeRings[i][k],ropeRings[i][j]],ropeColor);
+  }
+  const visible=s.people.filter(person=>!(view==='runnerPOV'&&person.i===s.slot)&&!(view==='turnerPOV'&&person.i==='A'));
+  for(const person of visible) {
+    const {point}=person.runner;
+    const active=person.i===s.slot;
+    circle(V(point.x,.019,point.z),active?.30:.22,'#101a2090',active?'#ffdd76':person.endpoint?'#ffaa829e':undefined,1.3);
+    for(const part of person.parts) tube(part,part.kind==='shirt'?person.color:inks[part.kind],active?9:6);
+  }
+  drawables.sort((a,b)=>b.depth-a.depth);
+  for(const face of drawables) {
+    const {image,color,shade}=face;
+    const rgb=Number.parseInt(color.slice(1),16);
+    ctx.fillStyle='rgb('+Math.round((rgb>>16)*shade)+','+Math.round(((rgb>>8)&255)*shade)+','+Math.round((rgb&255)*shade)+')';
+    ctx.beginPath();ctx.moveTo(image[0].x,image[0].y);
+    for(let i=1;i<image.length;i++) ctx.lineTo(image[i].x,image[i].y);
+    ctx.closePath();ctx.fill();
+  }
+  if($('showLabels').checked) {
+    for(const person of visible) label(add(person.head,V(0,.23,0)),person.endpoint?'摇绳 '+person.i:String(person.i+1).padStart(2,'0'),person.color);
+  }
+  if(s.hit) {
+    const impact=s.hit.point;
+    const anchor=project(impact);
+    if(anchor) {
+      ctx.beginPath();ctx.arc(anchor.x,anchor.y,11,0,TAU);ctx.fillStyle='#ff855343';ctx.fill();
+      ctx.strokeStyle='#ffad91';ctx.lineWidth=1.7;ctx.stroke();
+      label(add(impact,V(.14,.34,0)),s.hit.blocked?'错过进绳窗口':'绳索接触 · '+PARTS[s.hit.part],'#ffc6ae','#492820');
+    }
+  }
+  if(view==='dual'||box.x>0) label(V(0,.02,p.depth+.5),box.x>0?'俯视路线':'整体斜视','#d5ebe8');
+  ctx.restore();
+}
+
+function render(m,s) {
+  if(!ctx||size.w<2||size.h<2) return;
+  ctx.setTransform(size.dpr,0,0,size.dpr,0,0);
+  if(state.camera==='dual') {
+    const left=Math.floor(size.w*.58);
+    paintRoute(m,s,{x:0,y:0,w:left,h:size.h},'dual');
+    paintRoute(m,s,{x:left+1,y:0,w:size.w-left-1,h:size.h},'top');
+    ctx.fillStyle='#567575';ctx.fillRect(left,0,1,size.h);
+  } else {
+    paintRoute(m,s,{x:0,y:0,w:size.w,h:size.h},state.camera);
+  }
+}
+function resize() {
+  const bounds=canvas.getBoundingClientRect();
+  const dpr=Math.min(devicePixelRatio||1,2);
+  size={w:bounds.width,h:bounds.height,dpr};
+  canvas.width=Math.round(size.w*dpr);
+  canvas.height=Math.round(size.h*dpr);
+  update();
+}
+function playback(playing) {
+  state.playing=playing;
+  $('play').textContent=playing?'Ⅱ 暂停':'▶ 播放';
+  $('play').setAttribute('aria-label',playing?'暂停':'播放');
+}
+function seek(t) {
+  playback(false);
+  const m=state.model;
+  const target=clamp(t,0,m.duration);
+  const failure=resultFor(slotAt(target,m),m);
+  state.time=failure?Math.min(target,failure.time):target;
+  update();
+}
+function orbit(dx,dy) {
+  if(state.camera!=='free') {
+    const [yaw,pitch]=viewSpec[state.camera]||viewSpec.iso;
+    state.yaw=yaw;state.pitch=pitch;
+    state.camera='free';
+    $('camera').value='free';
+  }
+  state.yaw+=dx;
+  state.pitch=clamp(state.pitch+dy,.1,1.56);
+  update();
+}
+$('scenario').addEventListener('change',()=>{
+  state.compare='none';$('comparison').value='none';setCase($('scenario').value);
+});
+$('defaults').addEventListener('click',()=>{
+  state.compare='none';$('comparison').value='none';setCase('standard');
+});
+for(const btn of document.querySelectorAll('[data-param]')) btn.addEventListener('click',()=>{
+  state.group=btn.dataset.param;
+  for(const other of document.querySelectorAll('[data-param]')) other.setAttribute('aria-pressed',String(other===btn));
+  renderParams();
+});
+$('comparison').addEventListener('change',()=>{
+  state.compare=$('comparison').value;
+  setCase(comparisons[state.compare][1]||'standard');
+});
+$('baseline').addEventListener('click',()=>{
+  playback(false);
+  if(!state.baseline) state.experimentTime=state.time;
+  state.baseline=!state.baseline;
+  if(!state.baseline) state.time=state.experimentTime;
+  updateComparison();
+  recalculate();
+});
+$('camera').addEventListener('change',()=>{
+  state.camera=$('camera').value;
+  state.zoom=1;
+  update();
+});
+$('layers').addEventListener('click',()=>{
+  const box=$('layer-box');
+  box.hidden=!box.hidden;
+  $('layers').setAttribute('aria-expanded',String(!box.hidden));
+});
+for(const id of ['showRoute','showZone','showLabels','showTrace']) $(id).addEventListener('change',update);
+$('help').addEventListener('click',()=>$('guide').showModal());
+$('expand').addEventListener('click',async()=>{
+  if(document.fullscreenElement) await document.exitFullscreen();
+  else if(document.querySelector('.stage').requestFullscreen) {
+    try {await document.querySelector('.stage').requestFullscreen();}
+    catch {canvas.focus();}
+  }
+});
+$('play').addEventListener('click',()=>{
+  if(!state.playing&&state.time>=state.model.duration) state.time=0;
+  const plan=slotAt(state.time,state.model);
+  const result=resultFor(plan,state.model);
+  if(!state.playing&&result&&state.time>=result.time-1e-7) state.time=plan.start;
+  playback(!state.playing);
+});
+$('prev').addEventListener('click',()=>seek(state.time-1/60));
+$('next').addEventListener('click',()=>seek(state.time+1/60));
+$('reset').addEventListener('click',()=>seek(0));
+$('timeline').addEventListener('input',()=>seek(Number($('timeline').value)));
+$('direction').addEventListener('change',()=>{
+  if(state.baseline) {state.baseline=false;updateComparison();}
+  state.p.direction=Number($('direction').value);recalculate();
+});
+$('retry').addEventListener('click',()=>seek(slotAt(state.time,state.model).start));
+$('rate').addEventListener('change',()=>{state.rate=Number($('rate').value);});
+canvas.addEventListener('pointerdown',(e)=>{
+  drag={x:e.clientX,y:e.clientY,id:e.pointerId};
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',(e)=>{
+  if(drag?.id!==e.pointerId) return;
+  orbit((e.clientX-drag.x)*.011,(e.clientY-drag.y)*.007);
+  drag.x=e.clientX;drag.y=e.clientY;
+});
+for(const event of ['pointerup','pointercancel','lostpointercapture']) canvas.addEventListener(event,()=>{drag=null;});
+canvas.addEventListener('wheel',(e)=>{
+  e.preventDefault();state.zoom=clamp(state.zoom*Math.exp(-e.deltaY*.001),.65,2.3);update();
+},{passive:false});
+canvas.addEventListener('keydown',(e)=>{
+  const keys={ArrowLeft:[-.09,0],ArrowRight:[.09,0],ArrowUp:[0,.07],ArrowDown:[0,-.07]};
+  if(!keys[e.key]) return;
+  e.preventDefault();orbit(...keys[e.key]);
+});
+document.addEventListener('keydown',(e)=>{
+  if(e.code!=='Space'||e.repeat||$('guide').open||e.target.closest('input,button,select,textarea')) return;
+  e.preventDefault();$('play').click();
+});
+let last=0;
+function frame(t) {
+  const dt=last?Math.min(.05,(t-last)/1000):0;
+  last=t;
+  if(state.playing) {
+    const m=state.model;
+    const target=state.time+dt*state.rate;
+    const first=slotAt(state.time,m).i;
+    const lastSlot=slotAt(target,m).i;
+    let stop=null;
+    for(let i=first;i<=lastSlot;i++) {
+      const failure=resultFor(m.slots[i],m);
+      if(failure&&failure.time<=target) {stop=failure;break;}
+    }
+    state.time=stop?stop.time:target;
+    if(stop) playback(false);
+    if(state.time>=state.model.duration) {
+      if($('loop').checked) state.time%=state.model.duration;
+      else {state.time=state.model.duration;playback(false);}
+    }
+    update();
+  }
+  requestAnimationFrame(frame);
+}
+new ResizeObserver(resize).observe($('viewport'));
+setCase('standard');
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
