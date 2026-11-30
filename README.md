@@ -56,4 +56,6 @@ GitHub Pages 从 `main` 分支根目录发布，`.nojekyll` 用于直接部署�
 
 ## 维护与反馈
 
-项目由 [@wfcsilence](https://github.com/wfcsilence) 维护。反馈动作或显示问题时，请附上预设、视角、时间轴位置或参数，以及设备和浏览器。[打开反馈入口](https://github.com/wfcsilence/figure8-long-rope-lab/issues/new/choose)
+项目由 [@wfcsilence](https://github.com/wfcsilence) 维护。 [Codex](https://github.com/codex) 协助整理仓库文档、部署 GitHub Pages 和修复播放时的界面抖动。
+
+反馈动作或显示问题时，请附上预设、视角、时间轴位置或参数，以及设备和浏览器。[打开反馈入口](https://github.com/wfcsilence/figure8-long-rope-lab/issues/new/choose)
